@@ -1,0 +1,2694 @@
+{
+  "room": {
+    "width": 24,
+    "depth": 16,
+    "height": 3
+  },
+  "zones": [
+    {
+      "id": "meeting",
+      "name": "會議室",
+      "bounds": [
+        -12,
+        -6.1,
+        -8,
+        -2.8
+      ],
+      "color": "#d9c4a8",
+      "visit": [
+        -7.2,
+        -3.65
+      ]
+    },
+    {
+      "id": "design",
+      "name": "設計師辦公室",
+      "bounds": [
+        -6.1,
+        0.65,
+        -8,
+        -2.8
+      ],
+      "color": "#d9c4a8",
+      "visit": [
+        -0.65,
+        -3.65
+      ]
+    },
+    {
+      "id": "marketing",
+      "name": "行銷辦公室",
+      "bounds": [
+        0.65,
+        6.15,
+        -8,
+        -2.8
+      ],
+      "color": "#d9c4a8",
+      "visit": [
+        1.65,
+        -3.65
+      ]
+    },
+    {
+      "id": "ceo",
+      "name": "總裁辦公室",
+      "bounds": [
+        7.8,
+        12,
+        -8,
+        -2.8
+      ],
+      "color": "#c7a787",
+      "visit": [
+        8.65,
+        -3.65
+      ]
+    },
+    {
+      "id": "lobby",
+      "name": "大廳",
+      "bounds": [
+        -12,
+        -5.7,
+        1.4,
+        8
+      ],
+      "color": "#eee0c9",
+      "visit": [
+        -9,
+        6.9
+      ]
+    },
+    {
+      "id": "game",
+      "name": "遊戲室",
+      "bounds": [
+        -5.7,
+        0.3,
+        2.45,
+        8
+      ],
+      "color": "#85818a",
+      "visit": [
+        -4.65,
+        3.25
+      ]
+    },
+    {
+      "id": "men",
+      "name": "男廁",
+      "bounds": [
+        0.3,
+        2.55,
+        2.45,
+        8
+      ],
+      "color": "#ddd5c5",
+      "visit": [
+        1.65,
+        3.25
+      ]
+    },
+    {
+      "id": "women",
+      "name": "女廁",
+      "bounds": [
+        2.55,
+        4.8,
+        2.45,
+        8
+      ],
+      "color": "#ddd5c5",
+      "visit": [
+        3.4,
+        3.25
+      ]
+    },
+    {
+      "id": "data",
+      "name": "數據分析研究室",
+      "bounds": [
+        4.8,
+        12,
+        2.45,
+        8
+      ],
+      "color": "#b9b8b3",
+      "visit": [
+        5.8,
+        3.25
+      ]
+    }
+  ],
+  "items": [
+    {
+      "id": "meeting_table_01",
+      "file": "table.glb",
+      "pos": [
+        -9.1,
+        0,
+        -5.4
+      ],
+      "rot_y": 0,
+      "scale": 1,
+      "size": [
+        3.05,
+        0.75,
+        1.25
+      ],
+      "kind": "table",
+      "asset_key": "table"
+    },
+    {
+      "id": "meeting_chair_01",
+      "file": "chair.glb",
+      "pos": [
+        -10.15,
+        0,
+        -6.45
+      ],
+      "rot_y": 0,
+      "scale": 1,
+      "size": [
+        0.48,
+        0.94,
+        0.48
+      ],
+      "kind": "chair",
+      "asset_key": "chair"
+    },
+    {
+      "id": "meeting_chair_02",
+      "file": "chair.glb",
+      "pos": [
+        -10.15,
+        0,
+        -4.35
+      ],
+      "rot_y": 180,
+      "scale": 1,
+      "size": [
+        0.48,
+        0.94,
+        0.48
+      ],
+      "kind": "chair",
+      "asset_key": "chair"
+    },
+    {
+      "id": "meeting_chair_03",
+      "file": "chair.glb",
+      "pos": [
+        -9.1,
+        0,
+        -6.45
+      ],
+      "rot_y": 0,
+      "scale": 1,
+      "size": [
+        0.48,
+        0.94,
+        0.48
+      ],
+      "kind": "chair",
+      "asset_key": "chair"
+    },
+    {
+      "id": "meeting_chair_04",
+      "file": "chair.glb",
+      "pos": [
+        -9.1,
+        0,
+        -4.35
+      ],
+      "rot_y": 180,
+      "scale": 1,
+      "size": [
+        0.48,
+        0.94,
+        0.48
+      ],
+      "kind": "chair",
+      "asset_key": "chair"
+    },
+    {
+      "id": "meeting_chair_05",
+      "file": "chair.glb",
+      "pos": [
+        -8.05,
+        0,
+        -6.45
+      ],
+      "rot_y": 0,
+      "scale": 1,
+      "size": [
+        0.48,
+        0.94,
+        0.48
+      ],
+      "kind": "chair",
+      "asset_key": "chair"
+    },
+    {
+      "id": "meeting_chair_06",
+      "file": "chair.glb",
+      "pos": [
+        -8.05,
+        0,
+        -4.35
+      ],
+      "rot_y": 180,
+      "scale": 1,
+      "size": [
+        0.48,
+        0.94,
+        0.48
+      ],
+      "kind": "chair",
+      "asset_key": "chair"
+    },
+    {
+      "id": "meeting_chair_07",
+      "file": "chair.glb",
+      "pos": [
+        -11.05,
+        0,
+        -5.4
+      ],
+      "rot_y": -90,
+      "scale": 1,
+      "size": [
+        0.48,
+        0.94,
+        0.48
+      ],
+      "kind": "chair",
+      "asset_key": "chair"
+    },
+    {
+      "id": "meeting_chair_08",
+      "file": "chair.glb",
+      "pos": [
+        -7.15,
+        0,
+        -5.4
+      ],
+      "rot_y": 90,
+      "scale": 1,
+      "size": [
+        0.48,
+        0.94,
+        0.48
+      ],
+      "kind": "chair",
+      "asset_key": "chair"
+    },
+    {
+      "id": "meeting_display_01",
+      "file": null,
+      "pos": [
+        -11.83,
+        0,
+        -5.4
+      ],
+      "rot_y": 90,
+      "scale": 1,
+      "size": [
+        2,
+        1.1,
+        0.12
+      ],
+      "kind": "display"
+    },
+    {
+      "id": "design_desk_01",
+      "file": "desk.glb",
+      "pos": [
+        -4.95,
+        0,
+        -6.45
+      ],
+      "rot_y": 180,
+      "scale": 1,
+      "size": [
+        1.45,
+        0.75,
+        0.72
+      ],
+      "kind": "desk",
+      "monitors": 2,
+      "asset_key": "desk"
+    },
+    {
+      "id": "design_chair_01",
+      "file": "chair.glb",
+      "pos": [
+        -4.95,
+        0,
+        -7.2
+      ],
+      "rot_y": 180,
+      "scale": 1,
+      "size": [
+        0.52,
+        1,
+        0.52
+      ],
+      "kind": "chair",
+      "asset_key": "chair"
+    },
+    {
+      "id": "design_desk_02",
+      "file": "desk.glb",
+      "pos": [
+        -4.95,
+        0,
+        -5.15
+      ],
+      "rot_y": 0,
+      "scale": 1,
+      "size": [
+        1.45,
+        0.75,
+        0.72
+      ],
+      "kind": "desk",
+      "monitors": 2,
+      "asset_key": "desk"
+    },
+    {
+      "id": "design_chair_02",
+      "file": "chair.glb",
+      "pos": [
+        -4.95,
+        0,
+        -4.4
+      ],
+      "rot_y": 0,
+      "scale": 1,
+      "size": [
+        0.52,
+        1,
+        0.52
+      ],
+      "kind": "chair",
+      "asset_key": "chair"
+    },
+    {
+      "id": "design_desk_03",
+      "file": "desk.glb",
+      "pos": [
+        -3.08,
+        0,
+        -6.45
+      ],
+      "rot_y": 180,
+      "scale": 1,
+      "size": [
+        1.45,
+        0.75,
+        0.72
+      ],
+      "kind": "desk",
+      "monitors": 2,
+      "asset_key": "desk"
+    },
+    {
+      "id": "design_chair_03",
+      "file": "chair.glb",
+      "pos": [
+        -3.08,
+        0,
+        -7.2
+      ],
+      "rot_y": 180,
+      "scale": 1,
+      "size": [
+        0.52,
+        1,
+        0.52
+      ],
+      "kind": "chair",
+      "asset_key": "chair"
+    },
+    {
+      "id": "design_desk_04",
+      "file": "desk.glb",
+      "pos": [
+        -3.08,
+        0,
+        -5.15
+      ],
+      "rot_y": 0,
+      "scale": 1,
+      "size": [
+        1.45,
+        0.75,
+        0.72
+      ],
+      "kind": "desk",
+      "monitors": 2,
+      "asset_key": "desk"
+    },
+    {
+      "id": "design_chair_04",
+      "file": "chair.glb",
+      "pos": [
+        -3.08,
+        0,
+        -4.4
+      ],
+      "rot_y": 0,
+      "scale": 1,
+      "size": [
+        0.52,
+        1,
+        0.52
+      ],
+      "kind": "chair",
+      "asset_key": "chair"
+    },
+    {
+      "id": "design_desk_05",
+      "file": "desk.glb",
+      "pos": [
+        -1.2,
+        0,
+        -6.45
+      ],
+      "rot_y": 180,
+      "scale": 1,
+      "size": [
+        1.45,
+        0.75,
+        0.72
+      ],
+      "kind": "desk",
+      "monitors": 2,
+      "asset_key": "desk"
+    },
+    {
+      "id": "design_chair_05",
+      "file": "chair.glb",
+      "pos": [
+        -1.2,
+        0,
+        -7.2
+      ],
+      "rot_y": 180,
+      "scale": 1,
+      "size": [
+        0.52,
+        1,
+        0.52
+      ],
+      "kind": "chair",
+      "asset_key": "chair"
+    },
+    {
+      "id": "design_desk_06",
+      "file": "desk.glb",
+      "pos": [
+        -1.2,
+        0,
+        -5.15
+      ],
+      "rot_y": 0,
+      "scale": 1,
+      "size": [
+        1.45,
+        0.75,
+        0.72
+      ],
+      "kind": "desk",
+      "monitors": 2,
+      "asset_key": "desk"
+    },
+    {
+      "id": "design_chair_06",
+      "file": "chair.glb",
+      "pos": [
+        -1.2,
+        0,
+        -4.4
+      ],
+      "rot_y": 0,
+      "scale": 1,
+      "size": [
+        0.52,
+        1,
+        0.52
+      ],
+      "kind": "chair",
+      "asset_key": "chair"
+    },
+    {
+      "id": "design_cabinet_01",
+      "file": null,
+      "pos": [
+        -3.075,
+        0,
+        -7.82
+      ],
+      "rot_y": 0,
+      "scale": 1,
+      "size": [
+        2.5,
+        0.65,
+        0.35
+      ],
+      "kind": "cabinet"
+    },
+    {
+      "id": "marketing_desk_01",
+      "file": "desk.glb",
+      "pos": [
+        2.05,
+        0,
+        -6.45
+      ],
+      "rot_y": 180,
+      "scale": 1,
+      "size": [
+        1.45,
+        0.75,
+        0.72
+      ],
+      "kind": "desk",
+      "monitors": 1,
+      "asset_key": "desk"
+    },
+    {
+      "id": "marketing_chair_01",
+      "file": "chair.glb",
+      "pos": [
+        2.05,
+        0,
+        -7.2
+      ],
+      "rot_y": 180,
+      "scale": 1,
+      "size": [
+        0.52,
+        1,
+        0.52
+      ],
+      "kind": "chair",
+      "asset_key": "chair"
+    },
+    {
+      "id": "marketing_desk_02",
+      "file": "desk.glb",
+      "pos": [
+        2.05,
+        0,
+        -5.15
+      ],
+      "rot_y": 0,
+      "scale": 1,
+      "size": [
+        1.45,
+        0.75,
+        0.72
+      ],
+      "kind": "desk",
+      "monitors": 1,
+      "asset_key": "desk"
+    },
+    {
+      "id": "marketing_chair_02",
+      "file": "chair.glb",
+      "pos": [
+        2.05,
+        0,
+        -4.4
+      ],
+      "rot_y": 0,
+      "scale": 1,
+      "size": [
+        0.52,
+        1,
+        0.52
+      ],
+      "kind": "chair",
+      "asset_key": "chair"
+    },
+    {
+      "id": "marketing_desk_03",
+      "file": "desk.glb",
+      "pos": [
+        4.35,
+        0,
+        -6.45
+      ],
+      "rot_y": 180,
+      "scale": 1,
+      "size": [
+        1.45,
+        0.75,
+        0.72
+      ],
+      "kind": "desk",
+      "monitors": 1,
+      "asset_key": "desk"
+    },
+    {
+      "id": "marketing_chair_03",
+      "file": "chair.glb",
+      "pos": [
+        4.35,
+        0,
+        -7.2
+      ],
+      "rot_y": 180,
+      "scale": 1,
+      "size": [
+        0.52,
+        1,
+        0.52
+      ],
+      "kind": "chair",
+      "asset_key": "chair"
+    },
+    {
+      "id": "marketing_desk_04",
+      "file": "desk.glb",
+      "pos": [
+        4.35,
+        0,
+        -5.15
+      ],
+      "rot_y": 0,
+      "scale": 1,
+      "size": [
+        1.45,
+        0.75,
+        0.72
+      ],
+      "kind": "desk",
+      "monitors": 1,
+      "asset_key": "desk"
+    },
+    {
+      "id": "marketing_chair_04",
+      "file": "chair.glb",
+      "pos": [
+        4.35,
+        0,
+        -4.4
+      ],
+      "rot_y": 0,
+      "scale": 1,
+      "size": [
+        0.52,
+        1,
+        0.52
+      ],
+      "kind": "chair",
+      "asset_key": "chair"
+    },
+    {
+      "id": "marketing_cabinet_01",
+      "file": null,
+      "pos": [
+        3.1999999999999997,
+        0,
+        -7.82
+      ],
+      "rot_y": 0,
+      "scale": 1,
+      "size": [
+        2.5,
+        0.65,
+        0.35
+      ],
+      "kind": "cabinet"
+    },
+    {
+      "id": "ceo_desk_01",
+      "file": "desk.glb",
+      "pos": [
+        9.95,
+        0,
+        -5.45
+      ],
+      "rot_y": 0,
+      "scale": 1,
+      "size": [
+        1.95,
+        0.78,
+        0.9
+      ],
+      "kind": "desk",
+      "monitors": 1,
+      "asset_key": "desk"
+    },
+    {
+      "id": "ceo_chair_01",
+      "file": "chair.glb",
+      "pos": [
+        9.95,
+        0,
+        -4.55
+      ],
+      "rot_y": 0,
+      "scale": 1,
+      "size": [
+        0.64,
+        1.15,
+        0.65
+      ],
+      "kind": "chair",
+      "asset_key": "chair"
+    },
+    {
+      "id": "ceo_chair_02",
+      "file": "chair.glb",
+      "pos": [
+        9.35,
+        0,
+        -6.35
+      ],
+      "rot_y": 180,
+      "scale": 1,
+      "size": [
+        0.55,
+        0.9,
+        0.55
+      ],
+      "kind": "chair",
+      "asset_key": "chair"
+    },
+    {
+      "id": "ceo_chair_03",
+      "file": "chair.glb",
+      "pos": [
+        10.55,
+        0,
+        -6.35
+      ],
+      "rot_y": 180,
+      "scale": 1,
+      "size": [
+        0.55,
+        0.9,
+        0.55
+      ],
+      "kind": "chair",
+      "asset_key": "chair"
+    },
+    {
+      "id": "ceo_cabinet_01",
+      "file": null,
+      "pos": [
+        9.95,
+        0,
+        -7.72
+      ],
+      "rot_y": 0,
+      "scale": 1,
+      "size": [
+        3,
+        0.95,
+        0.45
+      ],
+      "kind": "cabinet"
+    },
+    {
+      "id": "lobby_reception_01",
+      "file": null,
+      "pos": [
+        -9.2,
+        0,
+        3.4
+      ],
+      "rot_y": 0,
+      "scale": 1,
+      "size": [
+        3.1,
+        1.05,
+        1.15
+      ],
+      "kind": "reception"
+    },
+    {
+      "id": "lobby_chair_01",
+      "file": "chair.glb",
+      "pos": [
+        -9.2,
+        0,
+        2.45
+      ],
+      "rot_y": 180,
+      "scale": 1,
+      "size": [
+        0.55,
+        0.95,
+        0.55
+      ],
+      "kind": "chair",
+      "asset_key": "chair"
+    },
+    {
+      "id": "lobby_sofa_01",
+      "file": "sofa.glb",
+      "pos": [
+        -11.1,
+        0,
+        6.1
+      ],
+      "rot_y": 90,
+      "scale": 1,
+      "size": [
+        2.6,
+        0.85,
+        0.86
+      ],
+      "kind": "sofa",
+      "asset_key": "sofa"
+    },
+    {
+      "id": "lobby_coffee_01",
+      "file": "coffee.glb",
+      "pos": [
+        -9.9,
+        0,
+        6.1
+      ],
+      "rot_y": 0,
+      "scale": 1,
+      "size": [
+        0.95,
+        0.43,
+        0.95
+      ],
+      "kind": "coffee",
+      "asset_key": "coffee"
+    },
+    {
+      "id": "lobby_chair_02",
+      "file": "armchair.glb",
+      "pos": [
+        -8.65,
+        0,
+        5.7
+      ],
+      "rot_y": 90,
+      "scale": 1,
+      "size": [
+        0.7,
+        0.85,
+        0.7
+      ],
+      "kind": "chair",
+      "asset_key": "armchair"
+    },
+    {
+      "id": "game_desk_01",
+      "file": "desk.glb",
+      "pos": [
+        -3.9,
+        0,
+        3.2
+      ],
+      "rot_y": 180,
+      "scale": 1,
+      "size": [
+        1.1,
+        0.75,
+        0.72
+      ],
+      "kind": "desk",
+      "monitors": 1,
+      "gaming": true,
+      "asset_key": "desk"
+    },
+    {
+      "id": "game_chair_01",
+      "file": "chair.glb",
+      "pos": [
+        -3.9,
+        0,
+        4.02
+      ],
+      "rot_y": 180,
+      "scale": 1,
+      "size": [
+        0.55,
+        1.05,
+        0.55
+      ],
+      "kind": "chair",
+      "gaming": true,
+      "asset_key": "chair"
+    },
+    {
+      "id": "game_desk_02",
+      "file": "desk.glb",
+      "pos": [
+        -2.65,
+        0,
+        3.2
+      ],
+      "rot_y": 180,
+      "scale": 1,
+      "size": [
+        1.1,
+        0.75,
+        0.72
+      ],
+      "kind": "desk",
+      "monitors": 1,
+      "gaming": true,
+      "asset_key": "desk"
+    },
+    {
+      "id": "game_chair_02",
+      "file": "chair.glb",
+      "pos": [
+        -2.65,
+        0,
+        4.02
+      ],
+      "rot_y": 180,
+      "scale": 1,
+      "size": [
+        0.55,
+        1.05,
+        0.55
+      ],
+      "kind": "chair",
+      "gaming": true,
+      "asset_key": "chair"
+    },
+    {
+      "id": "game_desk_03",
+      "file": "desk.glb",
+      "pos": [
+        -1.4,
+        0,
+        3.2
+      ],
+      "rot_y": 180,
+      "scale": 1,
+      "size": [
+        1.1,
+        0.75,
+        0.72
+      ],
+      "kind": "desk",
+      "monitors": 1,
+      "gaming": true,
+      "asset_key": "desk"
+    },
+    {
+      "id": "game_chair_03",
+      "file": "chair.glb",
+      "pos": [
+        -1.4,
+        0,
+        4.02
+      ],
+      "rot_y": 180,
+      "scale": 1,
+      "size": [
+        0.55,
+        1.05,
+        0.55
+      ],
+      "kind": "chair",
+      "gaming": true,
+      "asset_key": "chair"
+    },
+    {
+      "id": "game_arcade_01",
+      "file": null,
+      "pos": [
+        -5.13,
+        0,
+        5.25
+      ],
+      "rot_y": 90,
+      "scale": 1,
+      "size": [
+        0.72,
+        1.75,
+        0.77
+      ],
+      "kind": "arcade"
+    },
+    {
+      "id": "game_sofa_01",
+      "file": "sofa.glb",
+      "pos": [
+        -2.65,
+        0,
+        7.1
+      ],
+      "rot_y": 0,
+      "scale": 1,
+      "size": [
+        2.3,
+        0.85,
+        0.82
+      ],
+      "kind": "sofa",
+      "asset_key": "sofa"
+    },
+    {
+      "id": "game_coffee_01",
+      "file": "coffee.glb",
+      "pos": [
+        -2.65,
+        0,
+        6.2
+      ],
+      "rot_y": 0,
+      "scale": 1,
+      "size": [
+        0.8,
+        0.43,
+        0.8
+      ],
+      "kind": "coffee",
+      "asset_key": "coffee"
+    },
+    {
+      "id": "game_display_01",
+      "file": null,
+      "pos": [
+        0.08,
+        0,
+        6.7
+      ],
+      "rot_y": -90,
+      "scale": 1,
+      "size": [
+        1.7,
+        1,
+        0.1
+      ],
+      "kind": "display"
+    },
+    {
+      "id": "game_cabinet_01",
+      "file": null,
+      "pos": [
+        -0.17,
+        0,
+        6.7
+      ],
+      "rot_y": -90,
+      "scale": 1,
+      "size": [
+        1.8,
+        0.5,
+        0.38
+      ],
+      "kind": "cabinet"
+    },
+    {
+      "id": "men_sink_01",
+      "file": "sink.glb",
+      "pos": [
+        0.68,
+        0,
+        3.55
+      ],
+      "rot_y": 90,
+      "scale": 1,
+      "size": [
+        1.2,
+        0.85,
+        0.48
+      ],
+      "kind": "sink",
+      "asset_key": "sink"
+    },
+    {
+      "id": "men_urinal_01",
+      "file": null,
+      "pos": [
+        0.57,
+        0,
+        4.65
+      ],
+      "rot_y": 90,
+      "scale": 1,
+      "size": [
+        0.38,
+        0.65,
+        0.4
+      ],
+      "kind": "urinal"
+    },
+    {
+      "id": "men_urinal_02",
+      "file": null,
+      "pos": [
+        0.57,
+        0,
+        5.5
+      ],
+      "rot_y": 90,
+      "scale": 1,
+      "size": [
+        0.38,
+        0.65,
+        0.4
+      ],
+      "kind": "urinal"
+    },
+    {
+      "id": "men_privacy_01",
+      "file": null,
+      "pos": [
+        0.64,
+        0,
+        4.17
+      ],
+      "rot_y": 0,
+      "scale": 1,
+      "size": [
+        0.68,
+        1.5,
+        0.07
+      ],
+      "kind": "privacy"
+    },
+    {
+      "id": "men_privacy_02",
+      "file": null,
+      "pos": [
+        0.64,
+        0,
+        5.08
+      ],
+      "rot_y": 0,
+      "scale": 1,
+      "size": [
+        0.68,
+        1.5,
+        0.07
+      ],
+      "kind": "privacy"
+    },
+    {
+      "id": "men_privacy_03",
+      "file": null,
+      "pos": [
+        0.64,
+        0,
+        5.92
+      ],
+      "rot_y": 0,
+      "scale": 1,
+      "size": [
+        0.68,
+        1.5,
+        0.07
+      ],
+      "kind": "privacy"
+    },
+    {
+      "id": "men_toilet_01",
+      "file": "toilet.glb",
+      "pos": [
+        1.75,
+        0,
+        7.45
+      ],
+      "rot_y": 180,
+      "scale": 1,
+      "size": [
+        0.43,
+        0.8,
+        0.72
+      ],
+      "kind": "toilet",
+      "asset_key": "toilet"
+    },
+    {
+      "id": "women_sink_01",
+      "file": "sink.glb",
+      "pos": [
+        4.42,
+        0,
+        3.55
+      ],
+      "rot_y": -90,
+      "scale": 1,
+      "size": [
+        1.2,
+        0.85,
+        0.48
+      ],
+      "kind": "sink",
+      "asset_key": "sink"
+    },
+    {
+      "id": "women_toilet_01",
+      "file": "toilet.glb",
+      "pos": [
+        3.18,
+        0,
+        7.45
+      ],
+      "rot_y": 180,
+      "scale": 1,
+      "size": [
+        0.43,
+        0.8,
+        0.72
+      ],
+      "kind": "toilet",
+      "asset_key": "toilet"
+    },
+    {
+      "id": "women_toilet_02",
+      "file": "toilet.glb",
+      "pos": [
+        4.18,
+        0,
+        7.45
+      ],
+      "rot_y": 180,
+      "scale": 1,
+      "size": [
+        0.43,
+        0.8,
+        0.72
+      ],
+      "kind": "toilet",
+      "asset_key": "toilet"
+    },
+    {
+      "id": "data_desk_01",
+      "file": "desk.glb",
+      "pos": [
+        7.25,
+        0,
+        4.35
+      ],
+      "rot_y": 0,
+      "scale": 1,
+      "size": [
+        1.9,
+        0.75,
+        0.83
+      ],
+      "kind": "desk",
+      "monitors": 3,
+      "asset_key": "desk"
+    },
+    {
+      "id": "data_chair_01",
+      "file": "chair.glb",
+      "pos": [
+        7.25,
+        0,
+        5.18
+      ],
+      "rot_y": 0,
+      "scale": 1,
+      "size": [
+        0.54,
+        0.98,
+        0.54
+      ],
+      "kind": "chair",
+      "asset_key": "chair"
+    },
+    {
+      "id": "data_desk_02",
+      "file": "desk.glb",
+      "pos": [
+        7.25,
+        0,
+        6.25
+      ],
+      "rot_y": 0,
+      "scale": 1,
+      "size": [
+        1.9,
+        0.75,
+        0.83
+      ],
+      "kind": "desk",
+      "monitors": 3,
+      "asset_key": "desk"
+    },
+    {
+      "id": "data_chair_02",
+      "file": "chair.glb",
+      "pos": [
+        7.25,
+        0,
+        7.08
+      ],
+      "rot_y": 0,
+      "scale": 1,
+      "size": [
+        0.54,
+        0.98,
+        0.54
+      ],
+      "kind": "chair",
+      "asset_key": "chair"
+    },
+    {
+      "id": "data_desk_03",
+      "file": "desk.glb",
+      "pos": [
+        10.05,
+        0,
+        4.35
+      ],
+      "rot_y": 0,
+      "scale": 1,
+      "size": [
+        1.9,
+        0.75,
+        0.83
+      ],
+      "kind": "desk",
+      "monitors": 3,
+      "asset_key": "desk"
+    },
+    {
+      "id": "data_chair_03",
+      "file": "chair.glb",
+      "pos": [
+        10.05,
+        0,
+        5.18
+      ],
+      "rot_y": 0,
+      "scale": 1,
+      "size": [
+        0.54,
+        0.98,
+        0.54
+      ],
+      "kind": "chair",
+      "asset_key": "chair"
+    },
+    {
+      "id": "data_desk_04",
+      "file": "desk.glb",
+      "pos": [
+        10.05,
+        0,
+        6.25
+      ],
+      "rot_y": 0,
+      "scale": 1,
+      "size": [
+        1.9,
+        0.75,
+        0.83
+      ],
+      "kind": "desk",
+      "monitors": 3,
+      "asset_key": "desk"
+    },
+    {
+      "id": "data_chair_04",
+      "file": "chair.glb",
+      "pos": [
+        10.05,
+        0,
+        7.08
+      ],
+      "rot_y": 0,
+      "scale": 1,
+      "size": [
+        0.54,
+        0.98,
+        0.54
+      ],
+      "kind": "chair",
+      "asset_key": "chair"
+    },
+    {
+      "id": "data_display_01",
+      "file": null,
+      "pos": [
+        9.4,
+        0,
+        2.61
+      ],
+      "rot_y": 0,
+      "scale": 1,
+      "size": [
+        4.1,
+        1.0,
+        0.14
+      ],
+      "kind": "display"
+    },
+    {
+      "id": "data_cabinet_01",
+      "file": null,
+      "pos": [
+        11.65,
+        0,
+        6.5
+      ],
+      "rot_y": -90,
+      "scale": 1,
+      "size": [
+        2.2,
+        1.6,
+        0.4
+      ],
+      "kind": "cabinet"
+    },
+    {
+      "id": "center_island_01",
+      "file": null,
+      "pos": [
+        -0.4,
+        0,
+        -0.15
+      ],
+      "rot_y": 0,
+      "scale": 1,
+      "size": [
+        8.2,
+        0.52,
+        2.2
+      ],
+      "kind": "island",
+      "decor_assets": [
+        "rock.glb",
+        "plant.glb",
+        "tallplant.glb"
+      ]
+    },
+    {
+      "id": "center_sofa_01",
+      "file": "sofa.glb",
+      "pos": [
+        8.7,
+        0,
+        -0.25
+      ],
+      "rot_y": 15,
+      "scale": 1,
+      "size": [
+        2.4,
+        0.8,
+        0.78
+      ],
+      "kind": "sofa",
+      "asset_key": "sofa"
+    },
+    {
+      "id": "center_coffee_01",
+      "file": "coffee.glb",
+      "pos": [
+        8.7,
+        0,
+        0.75
+      ],
+      "rot_y": 0,
+      "scale": 1,
+      "size": [
+        0.8,
+        0.42,
+        0.8
+      ],
+      "kind": "coffee",
+      "asset_key": "coffee"
+    },
+    {
+      "id": "center_coffee_02",
+      "file": "coffee.glb",
+      "pos": [
+        10.75,
+        0,
+        0.7
+      ],
+      "rot_y": 0,
+      "scale": 1,
+      "size": [
+        0.9,
+        0.43,
+        0.9
+      ],
+      "kind": "coffee",
+      "asset_key": "coffee"
+    },
+    {
+      "id": "center_chair_01",
+      "file": "armchair.glb",
+      "pos": [
+        10.75,
+        0,
+        -0.05
+      ],
+      "rot_y": 0,
+      "scale": 1,
+      "size": [
+        0.62,
+        0.85,
+        0.62
+      ],
+      "kind": "chair",
+      "asset_key": "armchair"
+    },
+    {
+      "id": "center_chair_02",
+      "file": "armchair.glb",
+      "pos": [
+        10.75,
+        0,
+        1.45
+      ],
+      "rot_y": 180,
+      "scale": 1,
+      "size": [
+        0.62,
+        0.85,
+        0.62
+      ],
+      "kind": "chair",
+      "asset_key": "armchair"
+    },
+    {
+      "id": "center_chair_03",
+      "file": "armchair.glb",
+      "pos": [
+        -10.1,
+        0,
+        -0.35
+      ],
+      "rot_y": 0,
+      "scale": 1,
+      "size": [
+        0.62,
+        0.85,
+        0.62
+      ],
+      "kind": "chair",
+      "asset_key": "armchair"
+    },
+    {
+      "id": "center_chair_04",
+      "file": "armchair.glb",
+      "pos": [
+        -8.3,
+        0,
+        -0.35
+      ],
+      "rot_y": 0,
+      "scale": 1,
+      "size": [
+        0.62,
+        0.85,
+        0.62
+      ],
+      "kind": "chair",
+      "asset_key": "armchair"
+    },
+    {
+      "id": "center_chair_05",
+      "file": "armchair.glb",
+      "pos": [
+        -9.2,
+        0,
+        0.8
+      ],
+      "rot_y": 180,
+      "scale": 1,
+      "size": [
+        0.62,
+        0.85,
+        0.62
+      ],
+      "kind": "chair",
+      "asset_key": "armchair"
+    },
+    {
+      "id": "center_coffee_03",
+      "file": "coffee.glb",
+      "pos": [
+        -9.2,
+        0,
+        -0.15
+      ],
+      "rot_y": 0,
+      "scale": 1,
+      "size": [
+        0.75,
+        0.42,
+        0.75
+      ],
+      "kind": "coffee",
+      "asset_key": "coffee"
+    },
+    {
+      "id": "meeting_plant_01",
+      "file": "plant.glb",
+      "pos": [
+        -11.4,
+        0,
+        -7.4
+      ],
+      "rot_y": 0,
+      "scale": 1,
+      "size": [
+        0.55,
+        1.15,
+        0.55
+      ],
+      "kind": "plant",
+      "asset_key": "plant"
+    },
+    {
+      "id": "meeting_plant_02",
+      "file": "plant.glb",
+      "pos": [
+        -6.65,
+        0,
+        -7.4
+      ],
+      "rot_y": 0,
+      "scale": 1,
+      "size": [
+        0.55,
+        1.15,
+        0.55
+      ],
+      "kind": "plant",
+      "asset_key": "plant"
+    },
+    {
+      "id": "design_plant_01",
+      "file": "plant.glb",
+      "pos": [
+        -5.65,
+        0,
+        -3.35
+      ],
+      "rot_y": 0,
+      "scale": 1,
+      "size": [
+        0.55,
+        1.15,
+        0.55
+      ],
+      "kind": "plant",
+      "asset_key": "plant"
+    },
+    {
+      "id": "marketing_plant_01",
+      "file": "plant.glb",
+      "pos": [
+        5.7,
+        0,
+        -7.45
+      ],
+      "rot_y": 0,
+      "scale": 1,
+      "size": [
+        0.55,
+        1.15,
+        0.55
+      ],
+      "kind": "plant",
+      "asset_key": "plant"
+    },
+    {
+      "id": "ceo_plant_01",
+      "file": "plant.glb",
+      "pos": [
+        11.5,
+        0,
+        -7.4
+      ],
+      "rot_y": 0,
+      "scale": 1,
+      "size": [
+        0.55,
+        1.15,
+        0.55
+      ],
+      "kind": "plant",
+      "asset_key": "plant"
+    },
+    {
+      "id": "lobby_plant_01",
+      "file": "plant.glb",
+      "pos": [
+        -11.45,
+        0,
+        2.2
+      ],
+      "rot_y": 0,
+      "scale": 1,
+      "size": [
+        0.55,
+        1.15,
+        0.55
+      ],
+      "kind": "plant",
+      "asset_key": "plant"
+    },
+    {
+      "id": "lobby_plant_02",
+      "file": "plant.glb",
+      "pos": [
+        -6.3,
+        0,
+        7.45
+      ],
+      "rot_y": 0,
+      "scale": 1,
+      "size": [
+        0.55,
+        1.15,
+        0.55
+      ],
+      "kind": "plant",
+      "asset_key": "plant"
+    },
+    {
+      "id": "game_plant_01",
+      "file": "plant.glb",
+      "pos": [
+        -0.35,
+        0,
+        7.45
+      ],
+      "rot_y": 0,
+      "scale": 1,
+      "size": [
+        0.55,
+        1.15,
+        0.55
+      ],
+      "kind": "plant",
+      "asset_key": "plant"
+    },
+    {
+      "id": "data_plant_01",
+      "file": "plant.glb",
+      "pos": [
+        11.5,
+        0,
+        3.35
+      ],
+      "rot_y": 0,
+      "scale": 1,
+      "size": [
+        0.55,
+        1.15,
+        0.55
+      ],
+      "kind": "plant",
+      "asset_key": "plant"
+    },
+    {
+      "id": "center_plant_01",
+      "file": "plant.glb",
+      "pos": [
+        5.5,
+        0,
+        -1.8
+      ],
+      "rot_y": 0,
+      "scale": 1,
+      "size": [
+        0.55,
+        1.15,
+        0.55
+      ],
+      "kind": "plant",
+      "asset_key": "plant"
+    },
+    {
+      "id": "center_plant_02",
+      "file": "plant.glb",
+      "pos": [
+        11.45,
+        0,
+        1.85
+      ],
+      "rot_y": 0,
+      "scale": 1,
+      "size": [
+        0.55,
+        1.15,
+        0.55
+      ],
+      "kind": "plant",
+      "asset_key": "plant"
+    }
+  ],
+  "anchors": [
+    {
+      "id": "anchor_design_work_0",
+      "pos": [
+        -4.95,
+        1.6,
+        -7.2
+      ],
+      "name": "design 工位"
+    },
+    {
+      "id": "anchor_design_work_1",
+      "pos": [
+        -4.95,
+        1.6,
+        -4.4
+      ],
+      "name": "design 工位"
+    },
+    {
+      "id": "anchor_design_work_2",
+      "pos": [
+        -3.08,
+        1.6,
+        -7.2
+      ],
+      "name": "design 工位"
+    },
+    {
+      "id": "anchor_design_work_3",
+      "pos": [
+        -3.08,
+        1.6,
+        -4.4
+      ],
+      "name": "design 工位"
+    },
+    {
+      "id": "anchor_design_work_4",
+      "pos": [
+        -1.2,
+        1.6,
+        -7.2
+      ],
+      "name": "design 工位"
+    },
+    {
+      "id": "anchor_design_work_5",
+      "pos": [
+        -1.2,
+        1.6,
+        -4.4
+      ],
+      "name": "design 工位"
+    },
+    {
+      "id": "anchor_marketing_work_6",
+      "pos": [
+        2.05,
+        1.6,
+        -7.2
+      ],
+      "name": "marketing 工位"
+    },
+    {
+      "id": "anchor_marketing_work_7",
+      "pos": [
+        2.05,
+        1.6,
+        -4.4
+      ],
+      "name": "marketing 工位"
+    },
+    {
+      "id": "anchor_marketing_work_8",
+      "pos": [
+        4.35,
+        1.6,
+        -7.2
+      ],
+      "name": "marketing 工位"
+    },
+    {
+      "id": "anchor_marketing_work_9",
+      "pos": [
+        4.35,
+        1.6,
+        -4.4
+      ],
+      "name": "marketing 工位"
+    },
+    {
+      "id": "anchor_data_work_10",
+      "pos": [
+        7.25,
+        1.6,
+        5.18
+      ],
+      "name": "數據工位"
+    },
+    {
+      "id": "anchor_data_work_11",
+      "pos": [
+        7.25,
+        1.6,
+        7.08
+      ],
+      "name": "數據工位"
+    },
+    {
+      "id": "anchor_data_work_12",
+      "pos": [
+        10.05,
+        1.6,
+        5.18
+      ],
+      "name": "數據工位"
+    },
+    {
+      "id": "anchor_data_work_13",
+      "pos": [
+        10.05,
+        1.6,
+        7.08
+      ],
+      "name": "數據工位"
+    },
+    {
+      "id": "anchor_meeting",
+      "pos": [
+        -7.2,
+        1.6,
+        -3.65
+      ],
+      "name": "會議室"
+    },
+    {
+      "id": "anchor_design",
+      "pos": [
+        -0.65,
+        1.6,
+        -3.65
+      ],
+      "name": "設計師辦公室"
+    },
+    {
+      "id": "anchor_marketing",
+      "pos": [
+        1.65,
+        1.6,
+        -3.65
+      ],
+      "name": "行銷辦公室"
+    },
+    {
+      "id": "anchor_ceo",
+      "pos": [
+        8.65,
+        1.6,
+        -3.65
+      ],
+      "name": "總裁辦公室"
+    },
+    {
+      "id": "anchor_lobby",
+      "pos": [
+        -9,
+        1.6,
+        6.9
+      ],
+      "name": "大廳"
+    },
+    {
+      "id": "anchor_game",
+      "pos": [
+        -4.65,
+        1.6,
+        3.25
+      ],
+      "name": "遊戲室"
+    },
+    {
+      "id": "anchor_men",
+      "pos": [
+        1.65,
+        1.6,
+        3.25
+      ],
+      "name": "男廁"
+    },
+    {
+      "id": "anchor_women",
+      "pos": [
+        3.4,
+        1.6,
+        3.25
+      ],
+      "name": "女廁"
+    },
+    {
+      "id": "anchor_data",
+      "pos": [
+        5.8,
+        1.6,
+        3.25
+      ],
+      "name": "數據分析研究室"
+    },
+    {
+      "id": "anchor_center",
+      "pos": [
+        -5.1,
+        1.6,
+        0
+      ],
+      "name": "中央交流島"
+    },
+    {
+      "id": "anchor_east",
+      "pos": [
+        7.05,
+        1.6,
+        -1.45
+      ],
+      "name": "東側通道"
+    }
+  ],
+  "walls": [
+    {
+      "a": [
+        -12,
+        -8
+      ],
+      "b": [
+        6.2,
+        -8
+      ],
+      "glass": true,
+      "height": 3
+    },
+    {
+      "a": [
+        7.75,
+        -8
+      ],
+      "b": [
+        12,
+        -8
+      ],
+      "glass": true,
+      "height": 3
+    },
+    {
+      "a": [
+        -12,
+        8
+      ],
+      "b": [
+        -9.9,
+        8
+      ],
+      "glass": true,
+      "height": 3
+    },
+    {
+      "a": [
+        -7.85,
+        8
+      ],
+      "b": [
+        12,
+        8
+      ],
+      "glass": true,
+      "height": 3
+    },
+    {
+      "a": [
+        -12,
+        -8
+      ],
+      "b": [
+        -12,
+        8
+      ],
+      "glass": true,
+      "height": 3
+    },
+    {
+      "a": [
+        12,
+        -8
+      ],
+      "b": [
+        12,
+        0.75
+      ],
+      "glass": true,
+      "height": 3
+    },
+    {
+      "a": [
+        12,
+        2.05
+      ],
+      "b": [
+        12,
+        8
+      ],
+      "glass": true,
+      "height": 3
+    },
+    {
+      "a": [
+        -6.1,
+        -8
+      ],
+      "b": [
+        -6.1,
+        -2.8
+      ],
+      "glass": false,
+      "height": 3
+    },
+    {
+      "a": [
+        0.65,
+        -8
+      ],
+      "b": [
+        0.65,
+        -2.8
+      ],
+      "glass": false,
+      "height": 3
+    },
+    {
+      "a": [
+        6.15,
+        -8
+      ],
+      "b": [
+        6.15,
+        -2.8
+      ],
+      "glass": true,
+      "height": 3
+    },
+    {
+      "a": [
+        7.8,
+        -8
+      ],
+      "b": [
+        7.8,
+        -2.8
+      ],
+      "glass": true,
+      "height": 3
+    },
+    {
+      "a": [
+        -12,
+        -2.8
+      ],
+      "b": [
+        -7.8,
+        -2.8
+      ],
+      "glass": true,
+      "height": 3
+    },
+    {
+      "a": [
+        -6.6,
+        -2.8
+      ],
+      "b": [
+        -6.1,
+        -2.8
+      ],
+      "glass": true,
+      "height": 3
+    },
+    {
+      "a": [
+        -6.1,
+        -2.8
+      ],
+      "b": [
+        -1.25,
+        -2.8
+      ],
+      "glass": true,
+      "height": 3
+    },
+    {
+      "a": [
+        -0.05,
+        -2.8
+      ],
+      "b": [
+        0.65,
+        -2.8
+      ],
+      "glass": true,
+      "height": 3
+    },
+    {
+      "a": [
+        0.65,
+        -2.8
+      ],
+      "b": [
+        1.05,
+        -2.8
+      ],
+      "glass": true,
+      "height": 3
+    },
+    {
+      "a": [
+        2.25,
+        -2.8
+      ],
+      "b": [
+        6.15,
+        -2.8
+      ],
+      "glass": true,
+      "height": 3
+    },
+    {
+      "a": [
+        7.8,
+        -2.8
+      ],
+      "b": [
+        8.05,
+        -2.8
+      ],
+      "glass": true,
+      "height": 3
+    },
+    {
+      "a": [
+        9.25,
+        -2.8
+      ],
+      "b": [
+        12,
+        -2.8
+      ],
+      "glass": true,
+      "height": 3
+    },
+    {
+      "a": [
+        -5.7,
+        2.45
+      ],
+      "b": [
+        -5.7,
+        8
+      ],
+      "glass": false,
+      "height": 3
+    },
+    {
+      "a": [
+        0.3,
+        2.45
+      ],
+      "b": [
+        0.3,
+        8
+      ],
+      "glass": false,
+      "height": 3
+    },
+    {
+      "a": [
+        2.55,
+        2.45
+      ],
+      "b": [
+        2.55,
+        8
+      ],
+      "glass": false,
+      "height": 3
+    },
+    {
+      "a": [
+        4.8,
+        2.45
+      ],
+      "b": [
+        4.8,
+        8
+      ],
+      "glass": false,
+      "height": 3
+    },
+    {
+      "a": [
+        -5.7,
+        2.45
+      ],
+      "b": [
+        -5.25,
+        2.45
+      ],
+      "glass": true,
+      "height": 3
+    },
+    {
+      "a": [
+        -4.05,
+        2.45
+      ],
+      "b": [
+        0.3,
+        2.45
+      ],
+      "glass": true,
+      "height": 3
+    },
+    {
+      "a": [
+        0.3,
+        2.45
+      ],
+      "b": [
+        1.15,
+        2.45
+      ],
+      "glass": false,
+      "height": 3
+    },
+    {
+      "a": [
+        2.2,
+        2.45
+      ],
+      "b": [
+        2.55,
+        2.45
+      ],
+      "glass": false,
+      "height": 3
+    },
+    {
+      "a": [
+        2.55,
+        2.45
+      ],
+      "b": [
+        2.9,
+        2.45
+      ],
+      "glass": false,
+      "height": 3
+    },
+    {
+      "a": [
+        3.95,
+        2.45
+      ],
+      "b": [
+        4.8,
+        2.45
+      ],
+      "glass": false,
+      "height": 3
+    },
+    {
+      "a": [
+        4.8,
+        2.45
+      ],
+      "b": [
+        5.2,
+        2.45
+      ],
+      "glass": true,
+      "height": 3
+    },
+    {
+      "a": [
+        6.4,
+        2.45
+      ],
+      "b": [
+        12,
+        2.45
+      ],
+      "glass": true,
+      "height": 3
+    },
+    {
+      "a": [
+        0.3,
+        6.25
+      ],
+      "b": [
+        1.25,
+        6.25
+      ],
+      "glass": false,
+      "height": 2.05
+    },
+    {
+      "a": [
+        2.25,
+        6.25
+      ],
+      "b": [
+        2.55,
+        6.25
+      ],
+      "glass": false,
+      "height": 2.05
+    },
+    {
+      "a": [
+        2.55,
+        6.25
+      ],
+      "b": [
+        2.75,
+        6.25
+      ],
+      "glass": false,
+      "height": 2.05
+    },
+    {
+      "a": [
+        3.65,
+        6.25
+      ],
+      "b": [
+        3.85,
+        6.25
+      ],
+      "glass": false,
+      "height": 2.05
+    },
+    {
+      "a": [
+        4.65,
+        6.25
+      ],
+      "b": [
+        4.8,
+        6.25
+      ],
+      "glass": false,
+      "height": 2.05
+    },
+    {
+      "a": [
+        3.75,
+        6.25
+      ],
+      "b": [
+        3.75,
+        8
+      ],
+      "glass": false,
+      "height": 2.05
+    }
+  ],
+  "doors": [
+    {
+      "a": [
+        6.2,
+        -8
+      ],
+      "b": [
+        7.75,
+        -8
+      ],
+      "height": 2.15,
+      "external": true
+    },
+    {
+      "a": [
+        -9.9,
+        8
+      ],
+      "b": [
+        -7.85,
+        8
+      ],
+      "height": 2.15,
+      "external": true
+    },
+    {
+      "a": [
+        12,
+        0.75
+      ],
+      "b": [
+        12,
+        2.05
+      ],
+      "height": 2.15,
+      "external": true
+    },
+    {
+      "a": [
+        -7.8,
+        -2.8
+      ],
+      "b": [
+        -6.6,
+        -2.8
+      ],
+      "height": 2.15,
+      "external": false
+    },
+    {
+      "a": [
+        -1.25,
+        -2.8
+      ],
+      "b": [
+        -0.05,
+        -2.8
+      ],
+      "height": 2.15,
+      "external": false
+    },
+    {
+      "a": [
+        1.05,
+        -2.8
+      ],
+      "b": [
+        2.25,
+        -2.8
+      ],
+      "height": 2.15,
+      "external": false
+    },
+    {
+      "a": [
+        8.05,
+        -2.8
+      ],
+      "b": [
+        9.25,
+        -2.8
+      ],
+      "height": 2.15,
+      "external": false
+    },
+    {
+      "a": [
+        -5.25,
+        2.45
+      ],
+      "b": [
+        -4.05,
+        2.45
+      ],
+      "height": 2.15,
+      "external": false
+    },
+    {
+      "a": [
+        1.15,
+        2.45
+      ],
+      "b": [
+        2.2,
+        2.45
+      ],
+      "height": 2.15,
+      "external": false
+    },
+    {
+      "a": [
+        2.9,
+        2.45
+      ],
+      "b": [
+        3.95,
+        2.45
+      ],
+      "height": 2.15,
+      "external": false
+    },
+    {
+      "a": [
+        5.2,
+        2.45
+      ],
+      "b": [
+        6.4,
+        2.45
+      ],
+      "height": 2.15,
+      "external": false
+    },
+    {
+      "a": [
+        1.25,
+        6.25
+      ],
+      "b": [
+        2.25,
+        6.25
+      ],
+      "height": 1.85,
+      "external": false
+    },
+    {
+      "a": [
+        2.75,
+        6.25
+      ],
+      "b": [
+        3.65,
+        6.25
+      ],
+      "height": 1.85,
+      "external": false
+    },
+    {
+      "a": [
+        3.85,
+        6.25
+      ],
+      "b": [
+        4.65,
+        6.25
+      ],
+      "height": 1.85,
+      "external": false
+    }
+  ]
+}

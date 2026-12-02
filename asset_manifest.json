@@ -1,0 +1,100 @@
+{
+  "desk": {
+    "file": "desk.glb",
+    "name": "Office Desk",
+    "url": "https://tevy.dev/models/office-desk/v2/lod2.glb",
+    "source": "https://tevy.dev/models/office-desk",
+    "license": "CC0-1.0",
+    "lod": 2,
+    "sha256": "735863f84beceefbe25f6bb5e78d4665fbce459a4fddcd3cbae8bfaf511eea5d"
+  },
+  "chair": {
+    "file": "chair.glb",
+    "name": "Office Chair",
+    "url": "https://tevy.dev/models/office-chair/v1/lod2.glb",
+    "source": "https://tevy.dev/models/office-chair",
+    "license": "CC0-1.0",
+    "lod": 2
+  },
+  "armchair": {
+    "file": "armchair.glb",
+    "name": "Fabric Armchair",
+    "url": "https://tevy.dev/models/armchair/v1/lod1.glb",
+    "source": "https://tevy.dev/models/armchair",
+    "license": "CC0-1.0",
+    "lod": 1
+  },
+  "sofa": {
+    "file": "sofa.glb",
+    "name": "Wooden Frame Sofa",
+    "url": "https://tevy.dev/models/sofa/v1/lod1.glb",
+    "source": "https://tevy.dev/models/sofa",
+    "license": "CC0-1.0",
+    "lod": 1
+  },
+  "coffee": {
+    "file": "coffee.glb",
+    "name": "Coffee Table",
+    "url": "https://tevy.dev/models/coffee-table/v1/lod1.glb",
+    "source": "https://tevy.dev/models/coffee-table",
+    "license": "CC0-1.0",
+    "lod": 1
+  },
+  "table": {
+    "file": "table.glb",
+    "name": "Dining Table",
+    "url": "https://tevy.dev/models/dining-table/v2/lod1.glb",
+    "source": "https://tevy.dev/models/dining-table",
+    "license": "CC0-1.0",
+    "lod": 1
+  },
+  "toilet": {
+    "file": "toilet.glb",
+    "name": "Toilet",
+    "url": "https://tevy.dev/models/toilet/v1/lod1.glb",
+    "source": "https://tevy.dev/models/toilet",
+    "license": "CC0-1.0",
+    "lod": 1
+  },
+  "sink": {
+    "file": "sink.glb",
+    "name": "Bathroom Vanity",
+    "url": "https://tevy.dev/models/bathroom-vanity/v1/lod1.glb",
+    "source": "https://tevy.dev/models/bathroom-vanity",
+    "license": "CC0-1.0",
+    "lod": 1
+  },
+  "plant": {
+    "file": "plant.glb",
+    "name": "Potted Aspidistra",
+    "url": "https://tevy.dev/models/potted-aspidistra/v1/lod1.glb",
+    "source": "https://tevy.dev/models/potted-aspidistra",
+    "license": "CC0-1.0",
+    "lod": 1,
+    "sha256": "1290111142948fe601da4ef6945c798606f1aca9b653ff9b7b9e17454efae232"
+  },
+  "tallplant": {
+    "file": "tallplant.glb",
+    "name": "Potted Houseplant",
+    "url": "https://tevy.dev/models/potted-houseplant/v1/lod1.glb",
+    "source": "https://tevy.dev/models/potted-houseplant",
+    "license": "CC0-1.0",
+    "lod": 1
+  },
+  "rock": {
+    "file": "rock.glb",
+    "name": "Medium Limestone Boulder",
+    "url": "https://tevy.dev/models/limestone-boulder-medium/v1/lod0.glb",
+    "source": "https://tevy.dev/models/limestone-boulder-medium",
+    "license": "CC0-1.0",
+    "lod": 0
+  },
+  "monitor": {
+    "file": "monitor.glb",
+    "name": "Desktop Monitor",
+    "url": "https://tevy.dev/models/desktop-monitor/v1/lod2.glb",
+    "source": "https://tevy.dev/models/desktop-monitor",
+    "license": "CC0-1.0",
+    "lod": 2
+  }
+}

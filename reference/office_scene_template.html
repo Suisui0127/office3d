@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3D 辦公室場景範本 (three.js)</title>
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #1b1d23; font-family: system-ui, sans-serif; }
+  #info { position: fixed; top: 12px; left: 12px; color: #fff; font-size: 13px; background: rgba(0,0,0,.45);
+          padding: 8px 12px; border-radius: 8px; line-height: 1.6; }
+  button { margin-top: 6px; cursor: pointer; }
+</style>
+<script type="importmap">
+{ "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+} }
+</script>
+</head>
+<body>
+<div id="info">
+  左鍵旋轉｜右鍵平移｜滾輪縮放｜點擊錨點可在主控台看到名稱<br>
+  <button id="toggleAnchors">顯示/隱藏互動錨點</button>
+  <div id="status">載入中…</div>
+</div>
+
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+
+/* ========== 1. 場景資料（與 Blender / Godot 共用同一份格式）==========
+   單位：公尺；座標：Y 軸向上；rot_y 為繞 Y 軸旋轉角度（度）
+   file：放在 ./assets/ 底下的 GLB 檔名（例如 Kenney Furniture Kit 的模型）
+   找不到檔案時，會自動用 size 畫一個灰色方塊代替，方便先排版。 */
+const LAYOUT = {
+  room: { width: 8, depth: 6, height: 3 },
+  items: [
+    { id: 'office_desk_01',  file: 'desk.glb',      pos: [-2, 0, -1.5], rot_y: 0,   scale: 1, size: [1.4, 0.75, 0.7] },
+    { id: 'office_desk_02',  file: 'desk.glb',      pos: [ 0, 0, -1.5], rot_y: 0,   scale: 1, size: [1.4, 0.75, 0.7] },
+    { id: 'office_desk_03',  file: 'desk.glb',      pos: [ 2, 0, -1.5], rot_y: 0,   scale: 1, size: [1.4, 0.75, 0.7] },
+    { id: 'office_chair_01', file: 'chairDesk.glb', pos: [-2, 0, -0.7], rot_y: 180, scale: 1, size: [0.5, 0.9, 0.5] },
+    { id: 'office_chair_02', file: 'chairDesk.glb', pos: [ 0, 0, -0.7], rot_y: 180, scale: 1, size: [0.5, 0.9, 0.5] },
+    { id: 'office_chair_03', file: 'chairDesk.glb', pos: [ 2, 0, -0.7], rot_y: 180, scale: 1, size: [0.5, 0.9, 0.5] },
+    { id: 'lounge_sofa_01',  file: 'loungeSofa.glb',pos: [ 0, 0,  2.0], rot_y: 0,   scale: 1, size: [2.0, 0.8, 0.9] },
+    { id: 'deco_plant_01',   file: 'pottedPlant.glb',pos:[ 3.4, 0, 2.4],rot_y: 0,   scale: 1, size: [0.4, 1.0, 0.4] }
+  ],
+  // 互動錨點：之後讓角色、動畫、點擊事件掛在這裡
+  anchors: [
+    { id: 'anchor_workstation_01', pos: [-2, 1.2, -1.5] },
+    { id: 'anchor_workstation_02', pos: [ 0, 1.2, -1.5] },
+    { id: 'anchor_workstation_03', pos: [ 2, 1.2, -1.5] },
+    { id: 'anchor_lounge',         pos: [ 0, 1.0,  2.0] }
+  ]
+};
+const ASSET_DIR = './assets/';
+
+/* ========== 2. 基本場景 ========== */
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0x1b1d23);
+
+const camera = new THREE.PerspectiveCamera(50, innerWidth / innerHeight, 0.1, 100);
+camera.position.set(6, 5, 7);
+
+const renderer = new THREE.WebGLRenderer({ antialias: true });
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.setSize(innerWidth, innerHeight);
+renderer.shadowMap.enabled = true;
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+document.body.appendChild(renderer.domElement);
+
+const controls = new OrbitControls(camera, renderer.domElement);
+controls.target.set(0, 1, 0);
+controls.maxPolarAngle = Math.PI / 2.05;   // 不讓視角鑽到地板下
+controls.update();
+
+/* ========== 3. 燈光 ========== */
+scene.add(new THREE.HemisphereLight(0xffffff, 0x444455, 0.9));
+const sun = new THREE.DirectionalLight(0xffffff, 1.4);
+sun.position.set(4, 8, 5);
+sun.castShadow = true;
+sun.shadow.mapSize.set(2048, 2048);
+Object.assign(sun.shadow.camera, { left: -8, right: 8, top: 8, bottom: -8 });
+scene.add(sun);
+// 想用 Poly Haven 的 HDRI：下載 .hdr 後用 RGBELoader 載入並設為 scene.environment
+
+/* ========== 4. 房間（地板＋三面牆，前面留空方便從上方觀看）========== */
+const { width: W, depth: D, height: H } = LAYOUT.room;
+const floor = new THREE.Mesh(
+  new THREE.PlaneGeometry(W, D),
+  new THREE.MeshStandardMaterial({ color: 0xcdb99a, roughness: 0.9 })
+);
+floor.rotation.x = -Math.PI / 2;
+floor.receiveShadow = true;
+scene.add(floor);
+
+const wallMat = new THREE.MeshStandardMaterial({ color: 0xe8e6e1, roughness: 1 });
+function addWall(w, h, x, y, z, ry) {
+  const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), wallMat);
+  m.position.set(x, y, z);
+  m.rotation.y = ry;
+  m.receiveShadow = true;
+  scene.add(m);
+}
+addWall(W, H, 0, H / 2, -D / 2, 0);                 // 後牆
+addWall(D, H, -W / 2, H / 2, 0,  Math.PI / 2);      // 左牆
+addWall(D, H,  W / 2, H / 2, 0, -Math.PI / 2);      // 右牆
+
+/* ========== 5. 載入模型（失敗就用方塊代替）========== */
+const loader = new GLTFLoader();
+const cache = new Map();                 // 同一個檔案只載入一次，之後用 clone 重複使用
+function loadGLB(file) {
+  if (!cache.has(file)) {
+    cache.set(file, new Promise(res => loader.load(ASSET_DIR + file, g => res(g.scene), undefined, () => res(null))));
+  }
+  return cache.get(file);
+}
+
+let missing = 0;
+await Promise.all(LAYOUT.items.map(async it => {
+  const src = await loadGLB(it.file);
+  let obj;
+  if (src) {
+    obj = src.clone(true);
+  } else {
+    missing++;
+    const [sx, sy, sz] = it.size;
+    obj = new THREE.Mesh(
+      new THREE.BoxGeometry(sx, sy, sz),
+      new THREE.MeshStandardMaterial({ color: 0x8a94a6 })
+    );
+    obj.position.y = sy / 2;             // 讓方塊底部貼地
+    const holder = new THREE.Group();
+    holder.add(obj);
+    obj = holder;
+  }
+  obj.name = it.id;
+  obj.position.add(new THREE.Vector3(...it.pos));
+  obj.rotation.y = THREE.MathUtils.degToRad(it.rot_y);
+  obj.scale.multiplyScalar(it.scale);
+  obj.traverse(c => { if (c.isMesh) { c.castShadow = true; c.receiveShadow = true; } });
+  scene.add(obj);
+}));
+document.getElementById('status').textContent =
+  missing ? `有 ${missing} 個模型找不到，已用方塊代替（請把 GLB 放進 assets/）` : '所有模型載入完成';
+
+/* ========== 6. 互動錨點 ========== */
+const anchorGroup = new THREE.Group();
+const anchorMeshes = [];
+LAYOUT.anchors.forEach(a => {
+  const m = new THREE.Mesh(
+    new THREE.SphereGeometry(0.08, 16, 16),
+    new THREE.MeshBasicMaterial({ color: 0xffc400 })
+  );
+  m.position.set(...a.pos);
+  m.name = a.id;
+  anchorGroup.add(m);
+  anchorMeshes.push(m);
+});
+scene.add(anchorGroup);
+document.getElementById('toggleAnchors').onclick = () => (anchorGroup.visible = !anchorGroup.visible);
+
+const ray = new THREE.Raycaster();
+const mouse = new THREE.Vector2();
+renderer.domElement.addEventListener('pointerdown', e => {
+  mouse.set((e.clientX / innerWidth) * 2 - 1, -(e.clientY / innerHeight) * 2 + 1);
+  ray.setFromCamera(mouse, camera);
+  const hit = ray.intersectObjects(anchorMeshes)[0];
+  if (hit) console.log('點到錨點：', hit.object.name);   // 之後在這裡觸發角色動畫或 UI
+});
+
+/* ========== 7. 迴圈與縮放 ========== */
+addEventListener('resize', () => {
+  camera.aspect = innerWidth / innerHeight;
+  camera.updateProjectionMatrix();
+  renderer.setSize(innerWidth, innerHeight);
+});
+renderer.setAnimationLoop(() => { controls.update(); renderer.render(scene, camera); });
+</script>
+</body>
+</html>

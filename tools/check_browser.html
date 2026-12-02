@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="zh-Hant">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Office3D 瀏覽器驗證</title>
+<style>
+html,body { margin: 0; background: #12231f; color: #eff5ee; font: 15px system-ui, sans-serif; }
+main { padding: 16px; }
+h1 { font-size: 18px; margin: 0 0 8px; }
+pre { white-space: pre-wrap; margin: 8px 0; }
+iframe { width: 100%; height: 56vh; border: 0; }
+</style>
+<main>
+  <h1>Office3D 瀏覽器驗證</h1>
+  <pre id="results" aria-live="polite"></pre>
+  <iframe id="office" src="../index.html" title="Office3D 測試場景"></iframe>
+</main>
+<script type="module" src="./check_browser.mjs"></script>
+

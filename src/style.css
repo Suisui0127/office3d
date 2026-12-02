@@ -1,0 +1,19 @@
+
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #1b1d23; font-family: system-ui, sans-serif; }
+  #info { position: fixed; top: 12px; left: 12px; color: #fff; font-size: 13px; background: rgba(0,0,0,.45);
+          padding: 8px 12px; border-radius: 8px; line-height: 1.6; }
+  button { margin-top: 6px; cursor: pointer; }
+
+  *{box-sizing:border-box} body{color:#f5f1e9} canvas{display:block} #info{z-index:3;width:min(310px,calc(100vw - 24px));padding:16px;background:#202824ed;border:1px solid #ffffff29;box-shadow:0 8px 30px #0003;border-radius:14px} #info h1{font-size:19px;margin:0 0 4px} #info p{font-size:12px;margin:5px 0 9px;color:#cad4ca} button,select{font:inherit;color:#f6f3e9;background:#3b5147;border:1px solid #ffffff28;border-radius:7px;padding:7px 10px;cursor:pointer} button:hover,button.active{background:#66836b} select{width:100%;margin:5px 0} .buttons{display:flex;gap:5px;flex-wrap:wrap} #status{font-size:12px;margin-top:8px;color:#d8dfd3} #mapwrap{position:fixed;right:12px;bottom:12px;z-index:3;background:#202824eb;border:1px solid #ffffff29;border-radius:12px;padding:9px;max-width:45vw} #map{width:270px;max-width:100%;height:auto;border-radius:5px;cursor:pointer} #mapwrap small{font-size:11px;color:#cbd6cd} #hint{position:fixed;bottom:15px;left:12px;z-index:3;background:#202824d9;padding:9px 12px;border-radius:9px;font-size:12px;max-width:48vw} #cross{position:fixed;left:50%;top:50%;width:6px;height:6px;border:1px solid white;border-radius:50%;display:none;pointer-events:none} #touch{display:none;position:fixed;bottom:80px;left:12px;z-index:5;grid-template-columns:repeat(3,42px);gap:4px} #touch button{touch-action:none;margin:0;padding:8px} @media(pointer:coarse){#touch{display:grid}} @media(max-width:650px){#info{width:230px;padding:9px} #info h1{font-size:15px} #mapwrap{max-width:40vw} #hint{display:none} button,select{font-size:12px}}
+
+#boot{position:fixed;inset:0;z-index:10;background:#20352b;color:white;display:grid;place-content:center;text-align:center;padding:20px}#boot[hidden]{display:none}#boot img{max-width:min(85vw,850px);max-height:60vh;object-fit:contain}#boot p{max-width:680px;margin:12px auto}
+
+@media (max-width: 650px) {
+  #info { width: min(305px, calc(100vw - 24px)); padding: 9px; }
+  #info h1 { margin: 0; }
+  #info p { margin: 3px 0 4px; }
+  #info button { margin-top: 3px; padding: 4px 6px; }
+  #info select { margin: 4px 0 1px; padding: 4px 6px; }
+  #status { margin-top: 4px; }
+}
+#cross { z-index: 1; transform: translate(-50%, -50%); }
