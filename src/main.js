@@ -1,3 +1,4 @@
+import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { Reflector } from 'three/addons/objects/Reflector.js';
 
 import * as THREE from 'three';
@@ -275,6 +276,26 @@ function furniture(it){const g=new THREE.Group(),[w,h,d]=it.size; const k=it.kin
  }return g;}
 // Scene positions and collision footprints come from the approved layout.
 const upgradeJobs = [];
+function batchDetails(group){
+ const batches=new Map();
+ for(const part of group.children.slice()){
+  if(!part.isMesh)continue;
+  const key=part.material.uuid+part.geometry.type;
+  if(!batches.has(key))batches.set(key,[]);
+  part.updateMatrix();
+  batches.get(key).push(part);
+ }
+ for(const parts of batches.values()){
+  if(parts.length<2)continue;
+  const shapes=parts.map(part=>part.geometry.clone().applyMatrix4(part.matrix));
+  const merged=mergeGeometries(shapes);
+  if(merged){
+   mesh(group,merged,parts[0].material,0,0,0);
+   for(const part of parts){group.remove(part);part.geometry.dispose();}
+  }
+  for(const shape of shapes)shape.dispose();
+ }
+}
 function bouquet(g,x,y,z,scale){
  for(let j=0;j<7;j++){
   const angle=j*2.4,dx=x+Math.cos(angle)*.14*scale,dz=z+Math.sin(angle)*.14*scale,height=(.32+j%3*.08)*scale;
@@ -311,6 +332,7 @@ function buildIsland(holder,it){
    }
    for(let j=0;j<4;j++)bouquet(holder,side*(2.48+j*.39),.30,.58,.67);
   }
+  batchDetails(holder);
   placements.set(it.id,{tables:2,seats:4,rocks:6,bamboo:12,flowers:8});renderer.shadowMap.needsUpdate=true;
  });
 }

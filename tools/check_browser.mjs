@@ -28,10 +28,11 @@ async function check() {
     const get = id => doc.getElementById(id);
     const status = () => get('status').textContent;
     const state = () => win.officeCheck();
-    const press = async (key, ms) => {
+    const press = async (key, reached) => {
         doc.body.dispatchEvent(new win.KeyboardEvent('keydown', {key, bubbles:true}));
-        await sleep(ms);
+        try { await until(reached, key + " movement"); } finally {
         doc.body.dispatchEvent(new win.KeyboardEvent('keyup', {key, bubbles:true}));
+        }
     };
 
     assert(doc.querySelector('canvas:not(#map)') && get('boot').hidden, 'WebGL 畫布與全景');
@@ -51,10 +52,10 @@ async function check() {
 
     get('walk').click();
     const start = state().player;
-    await press('s', 1350);
+    await press('s', () => state().player[2] >= 7.74);
     const edge = state();
     assert(edge.mode === 'walk' && edge.player[2] > start[2] + .25 && edge.player[2] <= 7.791 && edge.spawnClear, 'S 鍵行走與外牆碰撞');
-    await press('w', 400);
+    await press('w', () => state().player[2] < edge.player[2] - .25);
     assert(state().player[2] < edge.player[2] - .25, 'W 鍵可離開外牆');
 
     get('night').click();
