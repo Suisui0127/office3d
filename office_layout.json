@@ -741,7 +741,7 @@
         0.9
       ],
       "kind": "desk",
-      "monitors": 1,
+      "monitors": 2,
       "asset_key": "desk"
     },
     {
@@ -836,15 +836,15 @@
       "id": "lobby_chair_01",
       "file": "chair.glb",
       "pos": [
-        -9.2,
+        -9.82,
         0,
-        2.45
+        2.46
       ],
       "rot_y": 180,
       "scale": 1,
       "size": [
         0.55,
-        0.95,
+        1.25,
         0.55
       ],
       "kind": "chair",
@@ -1578,78 +1578,6 @@
       "asset_key": "armchair"
     },
     {
-      "id": "center_chair_03",
-      "file": "armchair.glb",
-      "pos": [
-        -10.1,
-        0,
-        -0.35
-      ],
-      "rot_y": 0,
-      "scale": 1,
-      "size": [
-        0.62,
-        0.85,
-        0.62
-      ],
-      "kind": "chair",
-      "asset_key": "armchair"
-    },
-    {
-      "id": "center_chair_04",
-      "file": "armchair.glb",
-      "pos": [
-        -8.3,
-        0,
-        -0.35
-      ],
-      "rot_y": 0,
-      "scale": 1,
-      "size": [
-        0.62,
-        0.85,
-        0.62
-      ],
-      "kind": "chair",
-      "asset_key": "armchair"
-    },
-    {
-      "id": "center_chair_05",
-      "file": "armchair.glb",
-      "pos": [
-        -9.2,
-        0,
-        0.8
-      ],
-      "rot_y": 180,
-      "scale": 1,
-      "size": [
-        0.62,
-        0.85,
-        0.62
-      ],
-      "kind": "chair",
-      "asset_key": "armchair"
-    },
-    {
-      "id": "center_coffee_03",
-      "file": "coffee.glb",
-      "pos": [
-        -9.2,
-        0,
-        -0.15
-      ],
-      "rot_y": 0,
-      "scale": 1,
-      "size": [
-        0.75,
-        0.42,
-        0.75
-      ],
-      "kind": "coffee",
-      "asset_key": "coffee"
-    },
-    {
       "id": "meeting_plant_01",
       "file": "plant.glb",
       "pos": [
@@ -1868,30 +1796,64 @@
       "id": "lobby_snacks",
       "kind": "snacks",
       "pos": [
-        -7.85,
+        7.34,
         0,
-        1.79
+        2.18
       ],
       "size": [
         1.08,
         1.73,
         0.39
       ],
-      "rot_y": 0,
+      "rot_y": 180,
       "scale": 1
     },
     {
       "id": "lobby_files",
       "kind": "files",
       "pos": [
-        -6.64,
+        8.49,
         0,
-        1.79
+        2.18
       ],
       "size": [
         1.08,
         1.73,
         0.39
+      ],
+      "rot_y": 180,
+      "scale": 1
+    },
+    {
+      "id": "lobby_staff_chair_02",
+      "file": "chair.glb",
+      "pos": [
+        -8.52,
+        0,
+        2.46
+      ],
+      "rot_y": 180,
+      "scale": 1,
+      "size": [
+        0.55,
+        1.25,
+        0.55
+      ],
+      "kind": "chair",
+      "asset_key": "chair"
+    },
+    {
+      "id": "pantry_worktop",
+      "kind": "pantry",
+      "size": [
+        3.0,
+        0.9,
+        0.61
+      ],
+      "pos": [
+        -10.18,
+        0,
+        -1.11
       ],
       "rot_y": 0,
       "scale": 1
@@ -2267,7 +2229,8 @@
         -2.8
       ],
       "glass": false,
-      "height": 3
+      "height": 3,
+      "windows": 2
     },
     {
       "a": [
@@ -2291,7 +2254,8 @@
         -2.8
       ],
       "glass": false,
-      "height": 3
+      "height": 3,
+      "windows": 2
     },
     {
       "a": [
@@ -2327,7 +2291,8 @@
         -2.8
       ],
       "glass": false,
-      "height": 3
+      "height": 3,
+      "windows": 2
     },
     {
       "a": [
@@ -2351,7 +2316,8 @@
         -2.8
       ],
       "glass": false,
-      "height": 3
+      "height": 3,
+      "windows": 1
     },
     {
       "a": [
@@ -2423,7 +2389,8 @@
         2.45
       ],
       "glass": false,
-      "height": 3
+      "height": 3,
+      "windows": 2
     },
     {
       "a": [
@@ -2495,7 +2462,8 @@
         2.45
       ],
       "glass": false,
-      "height": 3
+      "height": 3,
+      "windows": 2
     },
     {
       "a": [
@@ -2568,6 +2536,54 @@
       ],
       "glass": false,
       "height": 2.05
+    },
+    {
+      "a": [
+        -12,
+        -1.5
+      ],
+      "b": [
+        -8.15,
+        -1.5
+      ],
+      "height": 2.65,
+      "glass": false
+    },
+    {
+      "a": [
+        -8.15,
+        -1.5
+      ],
+      "b": [
+        -8.15,
+        0.08
+      ],
+      "height": 2.65,
+      "glass": false
+    },
+    {
+      "a": [
+        -8.15,
+        1.13
+      ],
+      "b": [
+        -8.15,
+        1.42
+      ],
+      "height": 2.65,
+      "glass": false
+    },
+    {
+      "a": [
+        -12,
+        1.42
+      ],
+      "b": [
+        -8.15,
+        1.42
+      ],
+      "height": 2.65,
+      "glass": false
     }
   ],
   "doors": [

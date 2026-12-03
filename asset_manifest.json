@@ -112,5 +112,33 @@
     "url": "https://raw.githubusercontent.com/Hidencod/tge-assets/main/packs/furniture-kit/computermouse.glb",
     "source": "https://kenney.nl/assets/furniture-kit",
     "license": "CC0-1.0"
+  },
+  "cookie-chocolate": {
+    "file": "cookie-chocolate.glb",
+    "name": "cookie-chocolate",
+    "url": "https://raw.githubusercontent.com/Hidencod/tge-assets/main/packs/food-kit/cookie-chocolate.glb",
+    "source": "https://kenney.nl/assets/food-kit",
+    "license": "CC0-1.0"
+  },
+  "donut-sprinkles": {
+    "file": "donut-sprinkles.glb",
+    "name": "donut-sprinkles",
+    "url": "https://raw.githubusercontent.com/Hidencod/tge-assets/main/packs/food-kit/donut-sprinkles.glb",
+    "source": "https://kenney.nl/assets/food-kit",
+    "license": "CC0-1.0"
+  },
+  "cupcake": {
+    "file": "cupcake.glb",
+    "name": "cupcake",
+    "url": "https://raw.githubusercontent.com/Hidencod/tge-assets/main/packs/food-kit/cupcake.glb",
+    "source": "https://kenney.nl/assets/food-kit",
+    "license": "CC0-1.0"
+  },
+  "soda-can": {
+    "file": "soda-can.glb",
+    "name": "soda-can",
+    "url": "https://raw.githubusercontent.com/Hidencod/tge-assets/main/packs/food-kit/soda-can.glb",
+    "source": "https://kenney.nl/assets/food-kit",
+    "license": "CC0-1.0"
   }
 }

@@ -82,9 +82,8 @@ function arcBand(width, depth, inset = 0) {
 
 export function reception(group, [w, h, d]) {
     const width = w - .05;
-    slab(group, arcBand(width, d, .058), 0, .105, bronze);
-    slab(group, arcBand(width, d, .034), .108, .032, lightTrim, .004);
-    slab(group, arcBand(width, d, .023), .142, h - .214, oak);
+    // Hollow staff side with two end supports and a curved visitor-facing panel.
+    for(const x of [-width*.46,width*.46])part(group,new THREE.BoxGeometry(.10,h-.07,d*.61),oak,x,(h-.07)/2,0);
     slab(group, arcBand(width, d, .009), h - .073, .073, marble, .018);
     const flutes = new THREE.InstancedMesh(new THREE.CylinderGeometry(.012, .012, h - .26, 6), oak, 64);
     const matrix = new THREE.Matrix4();
