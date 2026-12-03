@@ -105,5 +105,12 @@
     "license": "CC0-1.0",
     "lod": 2,
     "sha256": "fbd71ec6a6af422b87f6e2ab187abeff26325ce036c9164517a252b5b5cf2c48"
+  },
+  "mouse": {
+    "file": "mouse.glb",
+    "name": "Computer Mouse",
+    "url": "https://raw.githubusercontent.com/Hidencod/tge-assets/main/packs/furniture-kit/computermouse.glb",
+    "source": "https://kenney.nl/assets/furniture-kit",
+    "license": "CC0-1.0"
   }
 }

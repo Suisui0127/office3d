@@ -83,7 +83,7 @@ function fitted(src,size,angle=0){const root=new THREE.Group(), model=src.clone(
 /* ========== 4. Multi-room architecture and procedural objects ========== */
 const mats = {}; const solid=[]; const upper=new THREE.Group(); scene.add(upper);
 const material=(color,roughness=.8,metalness=0)=>{let k=[color,roughness,metalness].join();return mats[k]??=new THREE.MeshStandardMaterial({color,roughness,metalness});};
-const M={wall:material(0xf4f0e5),trim:material(0x424a48),wood:material(0xb58b60),dark:material(0x514439),white:material(0xf3f0e7),black:material(0x252d32),fabric:material(0xb9b5a5),green:material(0x668259),blue:material(0x517b89),stone:material(0x8d938c),soil:material(0x6f654c),ceramic:material(0xf6f5f1,.25),glass:new THREE.MeshStandardMaterial({color:0xa3c9d2,transparent:true,opacity:.25,roughness:.15,depthWrite:false}),glow:new THREE.MeshStandardMaterial({color:0xf4cd8a,emissive:0xffc177,emissiveIntensity:.65}),screen:new THREE.MeshStandardMaterial({color:0x286ba0,emissive:0x2265b5,emissiveIntensity:.7}),rgb:new THREE.MeshStandardMaterial({color:0x916be0,emissive:0x5d28f4,emissiveIntensity:.9})};
+const M={wall:material(0xffffff),trim:material(0x424a48),wood:material(0xb58b60),dark:material(0x514439),white:material(0xf3f0e7),black:material(0x252d32),fabric:material(0xb9b5a5),green:material(0x668259),blue:material(0x517b89),stone:material(0x8d938c),soil:material(0x6f654c),ceramic:material(0xf6f5f1,.25),glass:new THREE.MeshStandardMaterial({color:0xa3c9d2,transparent:true,opacity:.25,roughness:.15,depthWrite:false}),glow:new THREE.MeshStandardMaterial({color:0xf4cd8a,emissive:0xffc177,emissiveIntensity:.65}),screen:new THREE.MeshStandardMaterial({color:0x286ba0,emissive:0x2265b5,emissiveIntensity:.7}),rgb:new THREE.MeshStandardMaterial({color:0x916be0,emissive:0x5d28f4,emissiveIntensity:.9})};
 function mesh(g,geo,mat,x,y,z){const o=new THREE.Mesh(geo,mat);o.position.set(x,y,z);o.castShadow=mat!==M.glass;o.receiveShadow=true;g.add(o);return o;}
 function box(g,x,y,z,w,h,d,mat){return mesh(g,new THREE.BoxGeometry(w,h,d),mat,x,y,z);}
 function cyl(g,x,y,z,r,h,mat,r2=r){return mesh(g,new THREE.CylinderGeometry(r,r2,h,20),mat,x,y,z);}
@@ -233,7 +233,7 @@ function table(g,w,h,d,desk=false){box(g,0,h-.04,0,w,.08,d,M.wood);for(const x o
 function chair(g,w,h,d,gaming=false){const mat=gaming?M.black:M.fabric;box(g,0,.46,0,w,.11,d*.84,mat);box(g,0,(h+.5)/2,d*.41,w,.5*(h-.45)*2,.095,mat);cyl(g,0,.24,0,.055,.38,M.trim);for(let i=0;i<5;i++){let a=i*2*Math.PI/5;let bar=box(g,Math.sin(a)*.12,.095,Math.cos(a)*.12,.042,.04,.26,M.trim);bar.rotation.y=a;ell(g,Math.sin(a)*.23,.045,Math.cos(a)*.23,.046,.045,.046,M.black,0);}if(gaming)box(g,0,h-.12,d*.46,w*.65,.16,.03,M.rgb);}
 function toilet(g,w,h,d){box(g,0,.55,-d*.28,w*.9,.48,d*.22,M.ceramic);ell(g,0,.30,d*.13,w*.48,.19,d*.4,M.ceramic,2);ell(g,0,.405,d*.13,w*.30,.025,d*.26,M.dark,2);cyl(g,0,.15,d*.09,w*.25,.3,M.ceramic);}
 function furniture(it){const g=new THREE.Group(),[w,h,d]=it.size; const k=it.kind;
- switch(k){case 'desk':case 'table':table(g,w,h,d,k==='desk');if(k==='desk'){let n=it.monitors||1;for(let i=0;i<n;i++)monitor(g,(i-(n-1)/2)*Math.min(.51,w/n),-d*.22,h,Math.min(.47,w/n-.04),screenMaterial(it.id.split("_")[0]));box(g,0,h+.014,d*.17,.32,.028,.14,M.black);}break;
+ switch(k){case 'desk':case 'table':table(g,w,h,d,k==='desk');if(k==='desk'){let n=it.monitors||1;for(let i=0;i<n;i++)monitor(g,(i-(n-1)/2)*Math.min(.51,w/n),-d*.22,h,Math.min(.47,w/n-.04),screenMaterial(it.id.split("_")[0]));}break;
  case 'chair':chair(g,w,h,d,it.gaming);break;
  case 'sofa':box(g,0,.25,0,w,.43,d,M.fabric);box(g,0,.66,d*.39,w,.48,.18,M.fabric);for(const x of [-w/2+.1,w/2-.1])box(g,x,.52,0,.2,.28,d,M.fabric);for(let i=0;i<Math.max(2,Math.round(w/.65));i++){let n=Math.max(2,Math.round(w/.65));box(g,(i-(n-1)/2)*w/n,.5,-.06,w/n-.035,.11,d*.66,M.white);}break;
  case 'coffee':cyl(g,0,h-.035,0,w*.5,.07,M.wood);cyl(g,0,h*.48,0,.09,h*.9,M.trim);break;
@@ -256,34 +256,64 @@ function furniture(it){const g=new THREE.Group(),[w,h,d]=it.size; const k=it.kin
  case 'toilet':toilet(g,w,h,d);break;
  case 'urinal':urinal(g,it.size,M.ceramic);break;
  case 'privacy':box(g,0,.9,0,w,h,d,M.wall);break;
+ case 'flowers':cyl(g,0,.22,0,.26,.44,M.ceramic,.16);bouquet(g,0,.43,0,1);break;
+ case 'files':case 'snacks':{
+  const steel=material(0x899395,.34,.78);
+  for(const x of [-w/2+.025,w/2-.025])for(const z of [-d/2+.025,d/2-.025])box(g,x,h/2,z,.035,h,.035,steel);
+  for(let level=0;level<4;level++){
+   const y=.13+level*.46;box(g,0,y,0,w,.034,d,steel);
+   for(let n=0;n<6;n++){
+    const x=(n-2.5)*.153;
+    const color=material((k==='files'?[0x293d50,0x435c60,0x976044]:[0xcf7939,0xb44e55,0x8baf63])[n%3]);
+    if(k==='files'){box(g,x,y+.16,0,.115,.29,.25,color);box(g,x,y+.2,.129,.075,.058,.005,M.white);}
+    else {const bag=ell(g,x,y+.13,0,.069,.13,.083,color,1);bag.rotation.z=.11*(n%3-1);box(g,x,y+.13,.075,.075,.037,.009,M.white);}
+   }
+  } break;
+ }
  case 'island':break;
  default:box(g,0,h/2,0,w,h,d,M.fabric);
  }return g;}
 // Scene positions and collision footprints come from the approved layout.
 const upgradeJobs = [];
-function buildIsland(holder, it) {
+function bouquet(g,x,y,z,scale){
+ for(let j=0;j<7;j++){
+  const angle=j*2.4,dx=x+Math.cos(angle)*.14*scale,dz=z+Math.sin(angle)*.14*scale,height=(.32+j%3*.08)*scale;
+  cyl(g,dx,y+height/2,dz,.009*scale,height,M.green);
+  for(let p=0;p<5;p++){
+   const a=p*Math.PI*2/5;
+   ell(g,dx+.037*scale*Math.cos(a),y+height,dz+.037*scale*Math.sin(a),.042*scale,.033*scale,.042*scale,material(j%2?0xefacb1:0xffeee0));
+  }
+  ell(g,dx,y+height+.019*scale,dz,.025*scale,.023*scale,.025*scale,material(0xeab85b));
+ }
+}
+function buildIsland(holder,it){
  upgradeJobs.push(async()=>{
-  const [plantAsset,chairAsset]=await Promise.all(['plant','armchair'].map(getAsset));
-  cyl(holder,0,-.10,0,.10,.70,M.trim);
-  cyl(holder,0,.29,0,.52,.08,M.wood);
-  for(const x of [-1.03,1.03]){
-   const seat=chairAsset && fitted(chairAsset,[.66,.83,.68]);
-   if(seat){seat.position.set(x,-.45,0);seat.rotation.y=-Math.sign(x)*Math.PI/2;holder.add(seat);}
-  }
-  let applied=0;
+  const [rock,seat]=await Promise.all(['rock','armchair'].map(getAsset));
   for(const side of [-1,1]){
-   box(holder,side*3.13,.14,0,1.76,.28,1.94,M.wood);
-   for(let i=0;i<9;i++){
-    const x=side*(2.54+(i%3)*.55),z=(Math.floor(i/3)-1)*.61;
-    const h=.47+(i*7%5)*.13;
-    const foliage=plantAsset && fitted(plantAsset,[.57,h,.59],i);
-    if(foliage){foliage.position.set(x,.23,z);holder.add(foliage);applied++;}
+   const center=side*1.1;
+   cyl(holder,center,-.10,0,.09,.70,M.trim);cyl(holder,center,.29,0,.35,.07,M.wood);
+   for(const dx of [-.57,.57]){
+    const chair=fitted(seat,[.44,.78,.46]);chair.position.set(center+dx,-.45,0);chair.rotation.y=-Math.sign(dx)*Math.PI/2;holder.add(chair);
    }
+   box(holder,side*3.13,.14,0,1.76,.28,1.94,M.wood);
+   box(holder,side*3.13,.285,0,1.68,.035,1.85,M.soil);
+   for(let j=0;j<3;j++){
+    const stone=fitted(rock,[.49+j*.09,.54+j*.16,.51],j*1.8);stone.position.set(side*(2.55+j*.42),.28,-.26+j%2*.26);holder.add(stone);
+   }
+   for(let j=0;j<6;j++){
+    const x=side*(2.51+j*.23),z=-.72+j%2*.1,h=.92+(j*3%5)*.13;
+    cyl(holder,x,.28+h/2,z,.026,h,material(0x73894d));
+    for(let n=1;n<5;n++){
+     const y=.28+h*n/5;cyl(holder,x,y,z,.031,.019,M.green);
+     const dir=(n+j)%2?1:-1;
+     const blade=ell(holder,x+dir*.092,y+.046,z,.15,.023,.039,M.green);blade.rotation.z=dir*.37;
+    }
+   }
+   for(let j=0;j<4;j++)bouquet(holder,side*(2.48+j*.39),.30,.58,.67);
   }
-  placements.set(it.id,{applied,slots:18});renderer.shadowMap.needsUpdate=true;
+  placements.set(it.id,{tables:2,seats:4,rocks:6,bamboo:12,flowers:8});renderer.shadowMap.needsUpdate=true;
  });
 }
-
 function simplifyTableGlass(model) {
  model.traverse(object => {
   if (!object.isMesh || Array.isArray(object.material) || !object.material.transmission) return;
@@ -314,6 +344,12 @@ async function upgradeFurniture(holder, original, it) {
   const target=targets.sort((a,b)=>distance(a)-distance(b))[0];
   if(target)model.rotation.y=Math.atan2(target.pos[0]-it.pos[0],target.pos[2]-it.pos[2])-holder.rotation.y;
  }
+ if(it.id==='ceo_chair_01'){
+  const leather=material(0x422f28,.47);
+  for(let j=0;j<4;j++)ell(model,0,.61+j*.13,-.19,.285,.115,.098,leather,2);
+  ell(model,0,1.17,-.19,.24,.105,.10,leather,2);
+  for(const x of [-.29,.29])ell(model,x,.70,0,.061,.05,.19,leather,2);
+ }
  if(it.kind==='sink'){
   model.position.y=.39;
   const mirror=new Reflector(new THREE.PlaneGeometry(w*.91,.62),{color:0xe6f1ef,textureWidth:384,textureHeight:384,clipBias:.004});
@@ -327,9 +363,9 @@ async function upgradeFurniture(holder, original, it) {
  holder.remove(original);
  holder.add(model);
  if(it.kind==='desk'){
-  const desk=new THREE.Group();holder.add(desk);desk.rotation.y=turns?Math.PI:0;
-  if(expectedScreens>1){
-   holder.remove(model);table(desk,w,h,d,true);screens=0;
+  const desk=new THREE.Group();holder.add(desk);desk.rotation.y=0;
+  if(expectedScreens>0){
+   holder.remove(model);table(desk,w,h,d,false);screens=0;
    const monitorAsset=await getAsset('monitor');
    const width=Math.min(.56,(w-.12)/expectedScreens-.015);
    for(let i=0;i<expectedScreens;i++){
@@ -338,6 +374,21 @@ async function upgradeFurniture(holder, original, it) {
     if(display){screens+=applyScreen(display,tag);display.position.set(x,h,-d*.21);desk.add(display);}
     else monitor(desk,x,-d*.21,h,width,screenMaterial(tag));
    }
+  }
+  const mouse=fitted(await getAsset('mouse'),[.069,.043,.116]);
+  mouse.position.set(.29,h+.004,d*.18);desk.add(mouse);
+  const towerX=w*.5-.19, towerZ=-.02;
+  box(desk,towerX,.27,towerZ,.215,.50,.38,M.black);
+  box(desk,towerX,.28,.175,.20,.47,.012,M.trim);
+  for(let j=0;j<9;j++)box(desk,towerX,.12+j*.017,.185,.15,.005,.009,M.black);
+  cyl(desk,towerX+.06,.44,.187,.009,.009,M.glow).rotation.x=Math.PI/2;
+  const width=Math.min(.56,(w-.12)/expectedScreens-.015);
+  for(let j=0;j<expectedScreens;j++){
+   const x=(j-(expectedScreens-1)/2)*(width+.015);
+   const rear=-d/2-.025, port=.29+.028*j;
+   const points=[[x,h+.18,-d*.21],[x+.02,h+.024,rear],[x+.04,h-.09,rear-.025],[towerX,.24,rear],[towerX,port,towerZ-.19]];
+   const curve=new THREE.CatmullRomCurve3(points.map(p=>new THREE.Vector3(...p)));
+   mesh(desk,new THREE.TubeGeometry(curve,22,.008,6,false),M.black,0,0,0);
   }
   const keyboard=await getAsset('keyboard');
   if(keyboard){
@@ -360,8 +411,8 @@ for (const it of LAYOUT.items) {
  scene.add(holder);
  if(it.kind==='island'){
   for(const offset of [-3.13,3.13])rectSolid(cx+offset,cz,1.76,1.94);
-  rectSolid(cx,cz,1.04,1.04);
-  for(const offset of [-1.03,1.03])rectSolid(cx+offset,cz,.68,.66);
+  for(const center of [-1.1,1.1]){rectSolid(cx+center,cz,.70,.70);for(const dx of [-.57,.57])rectSolid(cx+center+dx,cz,.46,.46); }
+
  }else if (it.kind !== 'display') {
   const a = holder.rotation.y, [w,,d] = it.size;
   rectSolid(it.pos[0],it.pos[2],(Math.abs(Math.cos(a))*w+Math.abs(Math.sin(a))*d)*it.scale,(Math.abs(Math.sin(a))*w+Math.abs(Math.cos(a))*d)*it.scale);

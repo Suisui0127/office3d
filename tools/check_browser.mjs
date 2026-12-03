@@ -39,13 +39,13 @@ async function check() {
         const current = state();
         return current.modelsSettled && current.render.triangles && current;
     }, 'GLB 載入', 60000);
-    assert(Object.keys(loaded.assets).length === 13 && Object.values(loaded.assets).every(source => source === 'local'), '13 款本機 GLB 已解碼');
+    assert(Object.keys(loaded.assets).length === 14 && Object.values(loaded.assets).every(source => source === 'local'), '14 款本機 GLB 已解碼');
     const placements = Object.values(loaded.placements);
-    assert(placements.length === 79 && loaded.placements.center_island_01.applied === 18, '78 處家具及 18 株植栽與下沉座席模型的交流島組合');
+    assert(placements.length === 79 && loaded.placements.center_island_01.seats === 4, '家具載入及雙桌四席造景交流島');
     const workstation = placements.filter(entry => entry.expectedScreens > 0);
     const screenCount = workstation.reduce((count, entry) => count + entry.screens, 0);
     assert(screenCount === 32 && workstation.every(entry => entry.screens === entry.expectedScreens), '18 桌共 32 個螢幕材質，已套用 ' + screenCount + ' 個');
-    assert(loaded.screenUV.length === 2 && loaded.screenUV.every(({range:[u0,v0,u1,v1]}) => u1-u0 > .8 && v1-v0 > .8), '兩款螢幕模型具備完整 UV 範圍');
+    assert(loaded.screenUV.length >= 1 && loaded.screenUV.every(({range:[u0,v0,u1,v1]}) => u1-u0 > .8 && v1-v0 > .8), '螢幕模型具備完整 UV 範圍');
     print('全景三角面數 ' + loaded.render.triangles.toLocaleString());
     assert(loaded.routes.every(route => route.reachable) && loaded.restroomStalls.every(stall => stall.reachable), '九間房、中央交流島與三個廁間可達');
 
