@@ -96,5 +96,14 @@
     "source": "https://tevy.dev/models/desktop-monitor",
     "license": "CC0-1.0",
     "lod": 2
+  },
+  "keyboard": {
+    "file": "keyboard.glb",
+    "name": "Mechanical Keyboard",
+    "url": "https://tevy.dev/models/mechanical-keyboard/v1/lod2.glb",
+    "source": "https://tevy.dev/models/mechanical-keyboard",
+    "license": "CC0-1.0",
+    "lod": 2,
+    "sha256": "fbd71ec6a6af422b87f6e2ab187abeff26325ce036c9164517a252b5b5cf2c48"
   }
 }

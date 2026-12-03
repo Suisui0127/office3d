@@ -1,3 +1,4 @@
+import { Reflector } from 'three/addons/objects/Reflector.js';
 
 import * as THREE from 'three';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
@@ -112,7 +113,30 @@ const ceiling = box(upper,0,H+.008,0,W,.05,D,material(0xd6cebd));
 ceiling.castShadow = false;
 canopy(upper,H);
 lobbySign(upper);
-box(scene,0,-.13,0,W+.2,.24,D+.2,M.dark);box(scene,0,-.01,0,W,.08,D,texturedFloor("#e8dfca",false));
+const island = LAYOUT.items.find(item => item.kind === 'island');
+const [cx,,cz] = island.pos;
+const pitW=4.4, pitD=2.15;
+const floorMat=texturedFloor('#e8dfca',false);
+function floorPanel(x0,x1,z0,z1,top,bottom,mat) {
+ box(scene,(x0+x1)/2,(top+bottom)/2,(z0+z1)/2,x1-x0,top-bottom,z1-z0,mat);
+}
+function floorRing(x,z,w,d,innerW,innerD,top,bottom,mat) {
+ const left=x-innerW/2,right=x+innerW/2,back=z-innerD/2,front=z+innerD/2;
+ floorPanel(x-w/2,left,z-d/2,z+d/2,top,bottom,mat);
+ floorPanel(right,x+w/2,z-d/2,z+d/2,top,bottom,mat);
+ floorPanel(left,right,z-d/2,back,top,bottom,mat);
+ floorPanel(left,right,front,z+d/2,top,bottom,mat);
+}
+floorPanel(-W/2,cx-pitW/2,-D/2,D/2,.03,-.55,floorMat);
+floorPanel(cx+pitW/2,W/2,-D/2,D/2,.03,-.55,floorMat);
+floorPanel(cx-pitW/2,cx+pitW/2,-D/2,cz-pitD/2,.03,-.55,floorMat);
+floorPanel(cx-pitW/2,cx+pitW/2,cz+pitD/2,D/2,.03,-.55,floorMat);
+for(let i=0;i<2;i++)floorRing(cx,cz,pitW-i*.44,pitD-i*.34,pitW-(i+1)*.44,pitD-(i+1)*.34,-.13-i*.16,-.55,i?M.wood:M.white);
+floorPanel(cx-pitW/2,cx+pitW/2,cz-pitD/2,cz+pitD/2,-.45,-.56,M.wood);
+function stepHeight(x,z){
+ const edge=Math.min((pitW/2-Math.abs(x-cx))/.22,(pitD/2-Math.abs(z-cz))/.17);
+ return edge<=0?0:edge<1?-.16:edge<2?-.32:-.48;
+}
 for(const r of LAYOUT.zones){const [a,b,c,d]=r.bounds;box(scene,(a+b)/2,.036,(c+d)/2,b-a-.015,.025,d-c-.015,texturedFloor(r.color,! ["game","men","women","data","lobby"].includes(r.id)));}
 // inlaid flooring and curved ring around the planted island
 function oval(g,x,z,rx,rz,mat,y=.065){const o=mesh(g,new THREE.RingGeometry(.985,1,96),mat,x,y,z);o.rotation.x=-Math.PI/2;o.scale.set(rx,rz,1);return o;}
@@ -140,8 +164,20 @@ function screenMaterial(tag='general') {
  const c=document.createElement('canvas');c.width=768;c.height=432;const a=c.getContext('2d');
  const gradient=a.createLinearGradient(0,0,768,432);gradient.addColorStop(0,tag==='game'?'#251344':'#101d30');gradient.addColorStop(1,tag==='game'?'#704199':'#204e65');a.fillStyle=gradient;a.fillRect(0,0,768,432);
  a.fillStyle='#dceefa';a.font='bold 26px sans-serif';a.fillText(({design:'DESIGN STUDIO',marketing:'CAMPAIGN OVERVIEW',data:'ANALYTICS / LIVE',game:'GAME LIBRARY',ceo:'EXECUTIVE DASHBOARD',meeting:'PRESENTATION'})[tag]||'WORKSPACE',28,44);
- if(tag==='design'||tag==='game'){for(let j=0;j<3;j++){a.fillStyle=['#a2bdb0','#c3a58a','#759dbd'][j];a.fillRect(28+j*240,80,215,230);a.fillStyle='#e9f2f1';a.fillRect(28+j*240,326,175,8);a.fillRect(28+j*240,348,120,5);}}
- else {for(let j=0;j<3;j++){a.fillStyle='#ffffff18';a.fillRect(28+j*244,70,220,90);a.fillStyle='#9fe5f3';a.font='32px sans-serif';a.fillText([84,126,97][j]+'.'+j,46+j*244,126);}a.strokeStyle='#507184';for(let j=0;j<5;j++){a.beginPath();a.moveTo(32,205+j*40);a.lineTo(738,205+j*40);a.stroke();}for(let j=0;j<24;j++){a.fillStyle=j%3?'#50b9d3':'#91cdb1';let h=35+j*37%145;a.fillRect(42+j*28,390-h,17,h);}}
+ const apps={design:['設計工作室','圖層　色票　畫板','品牌海報'],marketing:['廣告活動管理','觸及人數　點擊率　轉換','活動成效'],data:['資料分析工作台','SQL　查詢結果　視覺化','每日流量'],game:['遊戲開發工具','場景　資產　預覽','關卡預覽'],ceo:['營運總覽','預算　營收　專案','季度營收'],meeting:['簡報播放','策略會議　年度提案','年度策略'],general:['接待系統','行事曆　會議室　訪客','今日預約']};
+ const [title,menu,section]=apps[tag]||apps.general;
+ a.fillStyle='#182938';a.fillRect(0,0,768,432);a.fillStyle='#ecf1f0';a.fillRect(15,78,738,338);
+ a.fillStyle='#fff';a.font='bold 29px sans-serif';a.fillText(title,24,34);a.font='17px sans-serif';a.fillText(menu,24,63);
+ a.fillStyle='#344851';a.font='bold 23px sans-serif';a.fillText(section,38,116);
+ if(tag==='design'||tag==='game'){
+  const grad=a.createLinearGradient(65,140,540,370);grad.addColorStop(0,tag==='design'?'#eeb395':'#353864');grad.addColorStop(1,tag==='design'?'#627a8b':'#779986');
+  a.fillStyle=grad;a.fillRect(45,135,470,254);a.fillStyle='#f6e4bf';a.beginPath();a.arc(375,212,54,0,Math.PI*2);a.fill();
+  for(let i=0;i<6;i++){a.fillStyle=['#678d83','#c5a18b','#445e6d'][i%3];a.fillRect(545,144+i*38,27,24);a.fillStyle='#405259';a.font='17px sans-serif';a.fillText((tag==='design'?'圖層 ':'物件 ')+(i+1),584,163+i*38);}
+ }else{
+  const labels={data:['SELECT date, SUM(visits)','FROM traffic GROUP BY date'],marketing:['春季品牌活動','曝光 24,680　點擊率 3.8%'],ceo:['營收達成率 92%','本季執行中專案 16 件'],meeting:['提案進度','市場研究與執行時程'],general:['09:30 品牌會議','14:00 客戶提案']};
+  a.font='19px monospace';(labels[tag]||labels.general).forEach((line,i)=>a.fillText(line,40,155+i*29));
+  for(let j=0;j<18;j++){const height=35+(j*31)%120;a.fillStyle=j%3?'#438685':'#c19152';a.fillRect(45+j*38,386-height,23,height);}
+ }
  const tex=new THREE.CanvasTexture(c);tex.colorSpace=THREE.SRGBColorSpace;const m=new THREE.MeshBasicMaterial({map:tex,toneMapped:false});screenMaps.set(tag,m);
  if(screenOverrides[tag])new THREE.TextureLoader().load('./textures/'+screenOverrides[tag],t=>{t.colorSpace=THREE.SRGBColorSpace;m.map=t;m.needsUpdate=true;},undefined,e=>console.warn('Screen texture',tag,e));return m;
 }
@@ -220,38 +256,31 @@ function furniture(it){const g=new THREE.Group(),[w,h,d]=it.size; const k=it.kin
  case 'toilet':toilet(g,w,h,d);break;
  case 'urinal':urinal(g,it.size,M.ceramic);break;
  case 'privacy':box(g,0,.9,0,w,h,d,M.wall);break;
- case 'island':islandPlanter(g,it.size);break;
+ case 'island':break;
  default:box(g,0,h/2,0,w,h,d,M.fabric);
  }return g;}
 // Scene positions and collision footprints come from the approved layout.
 const upgradeJobs = [];
 function buildIsland(holder, it) {
- const rocks = [[.75,-.03,1.23,1.17,.82],[.17,.38,.62,.39,.53],[1.61,.32,.54,.38,.42],[2.14,-.38,.42,.29,.34],[-1.13,.46,.49,.27,.31]];
- const tall = [[-2.73,-.24,.89],[-1.72,.08,.94],[-.38,-.3,.86],[1.61,-.48,.74],[2.7,-.1,.82]];
- const ground = [[-3.02,.41,.74],[-2.35,.49,.81],[-2.21,-.49,.76],[-1.45,-.59,.85],[-1.04,.04,.84],[-.72,.6,.9],[-.04,.52,.7],[.14,-.51,.9],[.83,.56,.73],[1.57,.52,.81],[1.91,-.51,.9],[2.38,.42,.79],[2.92,-.36,.71]];
- upgradeJobs.push(async () => {
-  const [stone, asp, broadleaf] = await Promise.all(['rock','plant','tallplant'].map(getAsset));
-  let applied = 0;
-  const add = (asset, size, angle, x, z, base = .435) => {
-   const model = asset && fitted(asset, size, angle);
-   if (!model) return false;
-   model.position.set(x,base,z);
-   holder.add(model);
-   setReflections(model);
-   applied++;
-   return true;
-  };
-  rocks.forEach(([x,z,w,h,d], i) => {
-   if (!add(stone,[w,h,d],i*1.45,x,z)) ell(holder,x,.435+h*.4,z,w/2,h/2,d/2,M.stone,1).rotation.y=i*1.45;
-  });
-  tall.forEach(([x,z,s], i) => {
-   if (!add(broadleaf,[s,1.41*s,.88*s],i*1.34,x,z,.235)) plant(holder,x,z,s,.435);
-  });
-  ground.forEach(([x,z,s], i) => {
-   if (!add(asp,[.67*s,.62*s,.57*s],i*2.4,x,z,.31)) plant(holder,x,z,.43*s,.435);
-  });
-  placements.set(it.id,{applied,slots:rocks.length+tall.length+ground.length});
-  renderer.shadowMap.needsUpdate = true;
+ upgradeJobs.push(async()=>{
+  const [plantAsset,chairAsset]=await Promise.all(['plant','armchair'].map(getAsset));
+  cyl(holder,0,-.10,0,.10,.70,M.trim);
+  cyl(holder,0,.29,0,.52,.08,M.wood);
+  for(const x of [-1.03,1.03]){
+   const seat=chairAsset && fitted(chairAsset,[.66,.83,.68]);
+   if(seat){seat.position.set(x,-.45,0);seat.rotation.y=-Math.sign(x)*Math.PI/2;holder.add(seat);}
+  }
+  let applied=0;
+  for(const side of [-1,1]){
+   box(holder,side*3.13,.14,0,1.76,.28,1.94,M.wood);
+   for(let i=0;i<9;i++){
+    const x=side*(2.54+(i%3)*.55),z=(Math.floor(i/3)-1)*.61;
+    const h=.47+(i*7%5)*.13;
+    const foliage=plantAsset && fitted(plantAsset,[.57,h,.59],i);
+    if(foliage){foliage.position.set(x,.23,z);holder.add(foliage);applied++;}
+   }
+  }
+  placements.set(it.id,{applied,slots:18});renderer.shadowMap.needsUpdate=true;
  });
 }
 
@@ -271,13 +300,25 @@ async function upgradeFurniture(holder, original, it) {
  if (!source) return;
  const [w,h,d] = it.size;
  const game = it.id.startsWith('game_');
- const chairOffset = it.asset_key === 'chair' && !it.id.startsWith('meeting_') && !game;
- const turns = chairOffset || (game && (it.kind === 'desk' || it.kind === 'sofa'));
+ const turns = game && (it.kind==='desk'||it.kind==='sofa');
  const height = {desk:h*1.186/.74, table:h*1.394/.75, sink:1.395}[it.kind] ?? h;
  const model = fitted(source,[w,height,d],turns ? Math.PI : 0);
  if (!model) {
   console.warn('Invalid model bounds', it.id);
   return;
+ }
+ if(it.kind==='chair'){
+  const room=it.id.split('_')[0];
+  const targets=LAYOUT.items.filter(o=>o.id.startsWith(room+'_')&&['coffee','desk','table','reception'].includes(o.kind));
+  const distance=o=>Math.hypot(o.pos[0]-it.pos[0],o.pos[2]-it.pos[2]);
+  const target=targets.sort((a,b)=>distance(a)-distance(b))[0];
+  if(target)model.rotation.y=Math.atan2(target.pos[0]-it.pos[0],target.pos[2]-it.pos[2])-holder.rotation.y;
+ }
+ if(it.kind==='sink'){
+  model.position.y=.39;
+  const mirror=new Reflector(new THREE.PlaneGeometry(w*.91,.62),{color:0xe6f1ef,textureWidth:384,textureHeight:384,clipBias:.004});
+  mirror.material.transparent=true;mirror.material.opacity=.90;
+  mirror.position.set(0,1.45,-d*.30);holder.add(mirror);
  }
  if (it.kind === 'table') simplifyTableGlass(model);
  const tag = it.id.split('_')[0];
@@ -285,19 +326,22 @@ async function upgradeFurniture(holder, original, it) {
  const expectedScreens = it.kind === 'desk' ? it.monitors ?? 1 : 0;
  holder.remove(original);
  holder.add(model);
- if (expectedScreens > 1) {
-  const screen = await getAsset('monitor');
-  const xPositions = expectedScreens === 2 ? [-w*.344] : [-w*.30,w*.30];
-  for (const x of xPositions) {
-   const extra = screen && fitted(screen,[expectedScreens === 2 ? .40 : Math.min(.46,w/3),.35,.28]);
-   if (!extra) {
-    monitor(holder,x,-d*.17,h,.4,screenMaterial(tag));
-    continue;
+ if(it.kind==='desk'){
+  const desk=new THREE.Group();holder.add(desk);desk.rotation.y=turns?Math.PI:0;
+  if(expectedScreens>1){
+   holder.remove(model);table(desk,w,h,d,true);screens=0;
+   const monitorAsset=await getAsset('monitor');
+   const width=Math.min(.56,(w-.12)/expectedScreens-.015);
+   for(let i=0;i<expectedScreens;i++){
+    const x=(i-(expectedScreens-1)/2)*(width+.015);
+    const display=monitorAsset && fitted(monitorAsset,[width,width*.78,.27]);
+    if(display){screens+=applyScreen(display,tag);display.position.set(x,h,-d*.21);desk.add(display);}
+    else monitor(desk,x,-d*.21,h,width,screenMaterial(tag));
    }
-   screens += applyScreen(extra,tag);
-   extra.position.set(x,h,-d*.17);
-   extra.rotation.y = x < 0 ? .16 : -.16;
-   holder.add(extra);
+  }
+  const keyboard=await getAsset('keyboard');
+  if(keyboard){
+   const keys=fitted(keyboard,[.39,.043,.33]);keys.position.set(0,h+.015,d*.18);desk.add(keys);
   }
  }
  setReflections(holder);
@@ -314,7 +358,11 @@ for (const it of LAYOUT.items) {
  holder.rotation.y = THREE.MathUtils.degToRad(it.rot_y);
  holder.scale.setScalar(it.scale);
  scene.add(holder);
- if (it.kind !== 'display') {
+ if(it.kind==='island'){
+  for(const offset of [-3.13,3.13])rectSolid(cx+offset,cz,1.76,1.94);
+  rectSolid(cx,cz,1.04,1.04);
+  for(const offset of [-1.03,1.03])rectSolid(cx+offset,cz,.68,.66);
+ }else if (it.kind !== 'display') {
   const a = holder.rotation.y, [w,,d] = it.size;
   rectSolid(it.pos[0],it.pos[2],(Math.abs(Math.cos(a))*w+Math.abs(Math.sin(a))*d)*it.scale,(Math.abs(Math.sin(a))*w+Math.abs(Math.cos(a))*d)*it.scale);
  }
@@ -337,6 +385,14 @@ const labels=new THREE.Group();scene.add(labels);function label(name,x,z){const 
 for(const r of LAYOUT.zones){const [a,b,c,d]=r.bounds;label(r.name,(a+b)/2,(c+d)/2);}label('中央交流島',-.4,-.15);
 const anchorGroup=new THREE.Group();scene.add(anchorGroup);anchorGroup.visible=false;for(const a of LAYOUT.anchors){let m=mesh(anchorGroup,new THREE.SphereGeometry(.085,10,8),M.glow,...a.pos);m.name=a.id;}
 // Overhead fittings are visible in walking mode, while the roof stays open in the overview.
+const slidingDoors=[];
+for(const door of LAYOUT.doors.filter(o=>o.a[1]===o.b[1]&&o.a[0]>=.3&&o.b[0]<=4.8&&[2.45,6.25].includes(o.a[1]))){
+ const width=door.b[0]-door.a[0],x=(door.a[0]+door.b[0])/2,z=door.a[1];
+ const leaf=new THREE.Group();upper.add(leaf);leaf.position.set(x,0,z+.085);
+ box(leaf,0,door.height/2,0,width-.025,door.height-.045,.065,M.wood);
+ box(leaf,width*.33,1,.054,.035,.26,.045,M.trim);
+ slidingDoors.push({leaf,x,z,width});
+}
 const roomLights = [];
 function accent(color, daytime, nighttime, range, x, y, z) {
  const light = new THREE.PointLight(color,daytime,range,2);
@@ -368,7 +424,7 @@ const places=[{id:'lobby',name:'大廳',visit:[-9,6.9]},{id:'center',name:'中�
 const $=id=>document.getElementById(id),status=t=>{$('status').textContent=t;};for(const r of places){let o=document.createElement('option');o.value=r.id;o.textContent=r.name;$('dest').append(o);}
 let mode='overview',player=new THREE.Vector3(-8.9,1.62,7.35),yaw=0,pitch=0,route=[],tour=[],wait=0,goalName='',arrived='';const keys=new Set();let drag=null, lookAt=null, destination=null;
 function showMode(m){mode=m;const walk=m==='walk';upper.visible=walk;renderer.shadowMap.needsUpdate=true;labels.visible=!walk;controls.enabled=!walk;$('cross').style.display=walk?'block':'none';$('overview').classList.toggle('active',!walk);$('walk').classList.toggle('active',walk);if(!walk){route=[];tour=[];wait=0;drag=null;keys.clear();lookAt=null;const distance=Math.max(1,1.35/camera.aspect);camera.position.set(17*distance,30*distance,21*distance);controls.target.set(0,.35,0);controls.update();}else updateCamera();}
-function updateCamera(){camera.position.copy(player);camera.rotation.order='YXZ';camera.rotation.set(pitch,yaw,0);}
+function updateCamera(){camera.position.copy(player);camera.position.y+=stepHeight(player.x,player.z);camera.rotation.order='YXZ';camera.rotation.set(pitch,yaw,0);}
 function move(dx,dz){const n=Math.max(1,Math.ceil(Math.hypot(dx,dz)/.07));for(let j=0;j<n;j++){if(clear(player.x+dx/n,player.z))player.x+=dx/n;if(clear(player.x,player.z+dz/n))player.z+=dz/n;}}
 function go(id){let r=places.find(p=>p.id===id);if(!r)return false;if(mode!=='walk')showMode('walk');let path=pathfind(player.x,player.z,...r.visit);if(!path){status('無法抵達 '+r.name+'，請改選其他房間。');return false;}route=path;destination=r;lookAt=null;goalName=r.name;arrived='';status('前往 '+r.name+'…');return true;}
 function stop(){route=[];tour=[];wait=0;lookAt=null;status('已停止自動導覽');}
@@ -385,7 +441,10 @@ const clock=new THREE.Clock();showMode('overview');status('全景模式：拖曳
 window.officeCheck=()=>({mode,isNight,player:player.toArray(),yaw,pitch,modelsSettled,assets:{...results},
   placements:Object.fromEntries(placements),screenUV:[...screenUV.values()],render:{...renderer.info.render},objects:LAYOUT.items.length,walls:LAYOUT.walls.length,doors:LAYOUT.doors.length,spawnClear:clear(player.x,player.z),routes:places.map(r=>({name:r.name,reachable:!!pathfind(-8.9,7.35,...r.visit)})),restroomStalls:[[1.75,6.85],[3.18,6.85],[4.18,6.85]].map(([x,z])=>({x,z,reachable:!!pathfind(-8.9,7.35,x,z),cell:nearest(x,z)>=0?coord(nearest(x,z)):null}))});
 addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);if(mode==='overview')showMode('overview');});
-renderer.setAnimationLoop(()=>{const dt=Math.min(clock.getDelta(),.05);if(mode==='walk'){if(route.length){const [x,z]=route[0],dx=x-player.x,dz=z-player.z,len=Math.hypot(dx,dz);if(len<.045){route.shift();if(!route.length){arrived=goalName;status('已抵達 '+arrived);wait=1.85;
+renderer.setAnimationLoop(()=>{const dt=Math.min(clock.getDelta(),.05);for(const door of slidingDoors){
+ const open=mode==='walk'&&Math.hypot(player.x-door.x,player.z-door.z)<1.35;
+ door.leaf.position.x=THREE.MathUtils.damp(door.leaf.position.x,door.x+(open?door.width:0),14,dt);
+}if(mode==='walk'){if(route.length){const [x,z]=route[0],dx=x-player.x,dz=z-player.z,len=Math.hypot(dx,dz);if(len<.045){route.shift();if(!route.length){arrived=goalName;status('已抵達 '+arrived);wait=1.85;
 const targets={center:[-.4,-.15],lobby:[-9.2,3.4]};
 const bounds=destination.bounds;
 lookAt=targets[destination.id] || (bounds && [(bounds[0]+bounds[1])/2,(bounds[2]+bounds[3])/2]);}}else{let desired=Math.atan2(-dx,-dz);let diff=Math.atan2(Math.sin(desired-yaw),Math.cos(desired-yaw));yaw+=diff*Math.min(1,dt*8);pitch*=Math.max(0,1-dt*4);const speed=Math.min(1.8*dt,len);move(dx/len*speed,dz/len*speed);}}else{

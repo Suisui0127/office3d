@@ -291,10 +291,10 @@ export function lobbySign(group) {
     context.textAlign = 'center';
     context.fillStyle = '#f4e6c8';
     context.font = '600 64px system-ui';
-    context.fillText('森系科技',384,253);
+    context.fillText('芋風行銷總部',384,253);
     context.font = '21px system-ui';
     context.letterSpacing = '6px';
-    context.fillText('SEN TECH  /  RECEPTION',384,305);
+    context.fillText('YUFENG MARKETING  /  RECEPTION',384,305);
     const map = new THREE.CanvasTexture(canvas);
     map.colorSpace = THREE.SRGBColorSpace;
     const graphics = new THREE.MeshStandardMaterial({map, roughness: .68, emissive: 0x203b2d, emissiveIntensity: .17});

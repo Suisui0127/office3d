@@ -1,10 +1,10 @@
-# 森系科技總部 V3
+# 芋風行銷總部 V3
 
 ## Windows 啟動
 
 雙擊 `START_WINDOWS.bat`。需要 Python 3.8 以上及支援 WebGL 的 Chrome／Edge。批次檔只綁定本機 `127.0.0.1`，會在 8000–8010 選用可用的連接埠並開啟瀏覽器。關閉命令視窗即可停止服務。也可執行 `python start_server.py`。
 
-12 款 tevy CC0 GLB 已放入 `assets/`。瀏覽器優先載入本機副本，缺檔時才嘗試清單中的固定版本下載位址。可執行 `CACHE_MODELS.bat` 補齊素材。three.js 0.160.0 與 KTX2 解碼器仍從 jsDelivr 載入，因此首次啟動需要網路。模型名稱、版本、LOD 與來源收錄於 `asset_manifest.json`。
+13 款 tevy CC0 GLB 已放入 `assets/`。瀏覽器優先載入本機副本，缺檔時才嘗試清單中的固定版本下載位址。可執行 `CACHE_MODELS.bat` 補齊素材。three.js 0.160.0 與 KTX2 解碼器仍從 jsDelivr 載入，因此首次啟動需要網路。模型名稱、版本、LOD 與來源收錄於 `asset_manifest.json`。
 
 ## 導覽操作
 
@@ -26,5 +26,5 @@
 
 - `node --check src/main.js` 和 `node --check src/details.js` 檢查語法。
 - `node tools/check_navigation.mjs` 檢查起點、九間房、中央交流島與三個廁間的可達性。
-- 啟動伺服器後，在同一連接埠開啟 `/tools/check_browser.html`。驗證頁會實際渲染 WebGL、檢查 12 款本機模型與 32 個工作桌螢幕材質，並逐站跑完碰撞、小地圖、日夜切換及完整導覽。保持頁籤開啟，等候「完成」。
+- 啟動伺服器後，在同一連接埠開啟 `/tools/check_browser.html`。驗證頁會實際渲染 WebGL、檢查 13 款本機模型與 32 個工作桌螢幕材質，並逐站跑完碰撞、小地圖、日夜切換及完整導覽。保持頁籤開啟，等候「完成」。
 
